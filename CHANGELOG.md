@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.10.2 (2026-11-29)
+
+### Fixes
+- fix(notify): let GitHub-backed duo/team launches inherit the caller's policy
+
 ## v5.10.1 (2026-11-28)
 
 ### Fixes
