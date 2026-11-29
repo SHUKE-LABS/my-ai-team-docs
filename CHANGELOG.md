@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.10.3 (2026-11-30)
+
+### Other Changes
+- test(issue-claim): answer the merged candidate's body read in ready-queue fixtures
+
 ## v5.10.2 (2026-11-29)
 
 ### Fixes
