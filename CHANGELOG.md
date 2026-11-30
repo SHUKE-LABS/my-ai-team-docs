@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.10.3 (2026-11-30)
+## v5.11.0 … v5.10.3 (2026-11-30)
+
+### Features
+- feat(ci): restore CI Full as a serialized nightly main owner
 
 ### Other Changes
 - test(issue-claim): answer the merged candidate's body read in ready-queue fixtures
