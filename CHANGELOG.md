@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.11.1 (2026-12-02)
+## v5.11.2 … v5.11.1 (2026-12-02)
 
 ### Fixes
 - fix(ci): close smoke trackers on a default-branch push green wave
+- fix(ci-wait): make exit-0 advisory checks-wait wakes read as terminal green
 
 ## v5.11.0 … v5.10.3 (2026-11-30)
 
