@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.11.1 (2026-12-02)
+
+### Fixes
+- fix(ci): close smoke trackers on a default-branch push green wave
+
 ## v5.11.0 … v5.10.3 (2026-11-30)
 
 ### Features
