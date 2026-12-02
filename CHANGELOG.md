@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.11.3 (2026-12-03)
+## v5.12.0 … v5.11.3 (2026-12-03)
+
+### Features
+- feat(bg-run): default gh run watch to a 60s poll interval
 
 ### Fixes
 - fix(ci): retire windows-coverage records of closed PRs
