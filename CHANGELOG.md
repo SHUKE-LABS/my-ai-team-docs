@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.11.3 (2026-12-03)
+
+### Fixes
+- fix(ci): retire windows-coverage records of closed PRs
+
 ## v5.11.2 … v5.11.1 (2026-12-02)
 
 ### Fixes
