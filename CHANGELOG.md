@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.12.1 (2026-12-04)
+
+### Other Changes
+- test(team): wait for respawn relaunch log and guard role cleanup
+
 ## v5.12.0 … v5.11.3 (2026-12-03)
 
 ### Features
