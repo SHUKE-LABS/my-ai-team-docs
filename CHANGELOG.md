@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.12.2 (2026-12-05)
+
+### Fixes
+- fix(bg-run): spare a live merge-release task from a duplicate cycle reap
+
 ## v5.12.1 (2026-12-04)
 
 ### Other Changes
