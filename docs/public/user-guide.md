@@ -567,6 +567,12 @@ mat stages no token for agy and does not copy or link its Google account file
 into role homes; each role runs with `$HOME` set to its own role home, so its
 `.gemini` state and conversations stay separate from yours and from other roles.
 
+mat links each role's skills into `~/.gemini/antigravity-cli/skills/` inside
+the role home, where agy's `/skills` screen lists them under Global. Skills a
+role is not allowed to use are left out. agy has no skill tool, so the role
+constitution tells the model to read a skill's `SKILL.md` from that directory
+and follow it.
+
 A pane (for example `mat adhoc -n <agy-nick>`) starts `agy` with the role
 constitution in `<role home>/.gemini/GEMINI.md`, the pane's working directory
 as a workspace, and the startup prompt as its first turn. Before the pane
