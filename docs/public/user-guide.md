@@ -575,6 +575,14 @@ mat stages no token for agy and does not copy or link its Google account file
 into role homes; each role runs with `$HOME` set to its own role home, so its
 `.gemini` state and conversations stay separate from yours and from other roles.
 
+`mat quota` reports agy's own account quota for agy entries: it runs
+`agy usage --json` (no model tokens) and prints one line per quota bucket with
+the percentage left and the reset countdown. Every agy entry shares your one
+OS-keyring login, so only the first agy entry runs the query; later entries
+print `-> agy account (shared with <first nick>)`. If `agy` is not on your
+`PATH`, the entry reads `error: agy CLI not found`; a failed or timed-out query
+(20 seconds) reads `error: agy usage failed`.
+
 mat links each role's skills into `~/.gemini/antigravity-cli/skills/` inside
 the role home, where agy's `/skills` screen lists them under Global. Skills a
 role is not allowed to use are left out. agy has no skill tool, so the role
