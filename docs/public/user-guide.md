@@ -560,10 +560,19 @@ team, and caucus baton relays serve it. Register one with:
 The equivalent compact registry entry is
 `agy:agy:-:.gemini/GEMINI.md:agy:-:strong`.
 
-There is no `auth_var`: sign in once with `agy`'s own login. mat stages no token
-for agy and does not copy or link its Google account file into role homes; each
-role runs with `$HOME` set to its own role home, so its `.gemini` state and
-conversations stay separate from yours and from other roles.
+There is no `auth_var`: run `agy` once in your own shell to sign in and finish
+its onboarding. agy keeps the login in the OS keyring, and role panes reuse it.
+mat stages no token for agy and does not copy or link its Google account file
+into role homes; each role runs with `$HOME` set to its own role home, so its
+`.gemini` state and conversations stay separate from yours and from other roles.
+
+A pane (for example `mat adhoc -n <agy-nick>`) starts `agy` with the role
+constitution in `<role home>/.gemini/GEMINI.md`, the pane's working directory
+as a workspace, and the startup prompt as its first turn. Before the pane
+starts, mat copies only agy's onboarding-complete flag from your own `.gemini`
+into the role home. It refuses the launch if you have not finished agy's
+onboarding, or if the role constitution is empty or larger than 24,000 bytes,
+the size agy reads before it truncates a rule file.
 
 Every agy turn passes `--dangerously-skip-permissions`, so agy never stops to
 ask for tool approval, and one `--add-dir` for each workspace the turn may
@@ -578,9 +587,9 @@ normal behavior. Other hooks in that file are left as they are. If the file is
 not valid JSON, mat refuses to launch the role and leaves the file in place.
 A workspace `.agents/hooks.json` is not used as the role guard.
 
-This release is headless/Baton-first. The tmux and local pane drivers are not
-adapted to agy's interactive TUI, so choose a pane-backed backend for
-interactive drivers.
+Relay delivery, idle detection, and reset in the tmux and local pane drivers
+are not yet adapted to agy's interactive TUI, so choose another pane-backed
+backend for interactive relay drivers.
 
 ### leg workers
 

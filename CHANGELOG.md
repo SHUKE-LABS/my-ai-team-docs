@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.12.3 … v5.12.2 (2026-12-05)
+## v5.13.0 … v5.12.2 (2026-12-05)
+
+### Features
+- feat(agy): launch kind=agy panes unattended
 
 ### Fixes
 - fix(bg-run): spare a live merge-release task from a duplicate cycle reap
