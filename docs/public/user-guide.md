@@ -97,9 +97,9 @@ entry for one setup-capable backend family and makes it your default — the
 first-run path used by the [agent-assisted quickstart](quickstart-agent-assisted.md).
 
 The setup-capable kinds are `claude`, `codex`, `copilot`, `pi`, `opencode`,
-`freebuff`, `grok`, and `commandcode`. The registered `agy` and `leg` families
-are manual-registration backends; add their entries to `backends.json` by hand
-instead of passing them to `mat setup`.
+`freebuff`, `grok`, `commandcode`, and `agy`. The registered `leg` family is a
+manual-registration backend; add its entry to `backends.json` by hand instead
+of passing it to `mat setup`.
 
 It is non-interactive and safe to rerun:
 
@@ -111,9 +111,10 @@ It is non-interactive and safe to rerun:
   that will hold your token or key (`CLAUDE_CODE_OAUTH_TOKEN`,
   `OPENCODE_API_KEY`) and never read, print, or store a secret value.
   Native-login families (`codex`, `copilot`, `pi`, `freebuff`, `grok`,
-  `commandcode`) get the native-login shape; authenticate later with the
-  CLI's own login flow (`codex`, `gh auth login` for Copilot, `pi` with
-  `/login`, `freebuff login`, the Grok Build TUI, `cmd login`).
+  `commandcode`, `agy`) get the native-login shape; authenticate later with
+  the CLI's own login flow (`codex`, `gh auth login` for Copilot, `pi` with
+  `/login`, `freebuff login`, the Grok Build TUI, `cmd login`, running `agy`
+  once to sign in and finish its onboarding).
 - `--make-default` sets `git config --global mat.defaultBackend <kind>` after
   the registry write succeeds.
 - Fail-closed: an unsupported or manual-registration kind, or a malformed
@@ -188,10 +189,9 @@ invalid value) is warned about and skipped; the rest of the file still loads.
 Invalid JSON, or a missing `backends` array, falls back to the built-in Claude
 backend with a warning rather than aborting.
 
-The registry accepts all ten backend families listed above. `agy` and `leg` are
-manual-registration backends: `mat setup` creates entries for the eight
-canonical setup kinds only, so either of these two entries must be added by
-hand.
+The registry accepts all ten backend families listed above. `leg` is a
+manual-registration backend: `mat setup` creates entries for the nine
+canonical setup kinds only, so a `leg` entry must be added by hand.
 
 `MAT_USER_NAME` is rendered into prompt files anywhere `{{MAT_USER_NAME}}`
 appears; when unset it falls back to `the user`.
@@ -547,6 +547,14 @@ agy workers run the Google Antigravity CLI (`agy`): the duo, team, and caucus
 baton relays run it headless, and a pane runs agy's interactive TUI. Register
 one with:
 
+```bash
+mat setup --backend agy
+```
+
+Add `--make-default` to make it your default backend. Setup writes the
+canonical entry without a `tier`; to choose one, edit the entry or add it by
+hand:
+
 ```json
 {
   "nickname": "agy",
@@ -703,8 +711,8 @@ session picker, so the pane continues in a fresh, empty session; if the picker
 does not open, nothing else is sent and the relay fails. `leg-tui` has no
 command menu, so any other single-word command such as `/compact` is refused
 with an error and nothing is typed into the pane. Each pane turn has leg's response timeout raised to 600 seconds unless
-you export `LEG_TIMEOUT_SECS` yourself. `mat setup` does not write agy or leg
-entries; add either to `backends.json` by hand.
+you export `LEG_TIMEOUT_SECS` yourself. `mat setup` does not write leg
+entries; add one to `backends.json` by hand.
 
 ### HOME-mapped worker paths
 

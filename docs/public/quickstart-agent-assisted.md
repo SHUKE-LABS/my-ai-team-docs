@@ -89,8 +89,10 @@ me whenever a gate cannot be completed safely.
    continue past a failed install.
 
 6. Identify which supported backend CLI family you are running under
-   (claude, codex, copilot, pi, opencode, freebuff, grok, or commandcode),
+   (claude, codex, copilot, pi, opencode, freebuff, grok, commandcode, or
+   agy),
    then run: mat setup --backend <that kind> --make-default
+   (for example, under agy: mat setup --backend agy --make-default).
    This registers the canonical backend entry for your CLI family in
    ~/.config/mat/backends.json and sets it as the default. It only names the
    environment variable that will hold my token or API key — it never reads,
