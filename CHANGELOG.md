@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.13.0 … v5.12.2 (2026-12-05)
+## v5.14.0 … v5.12.2 (2026-12-05)
 
 ### Features
 - feat(agy): launch kind=agy panes unattended
+- feat(tmux): add agy send-class for relay, busy/idle, and blocking screens
 
 ### Fixes
 - fix(bg-run): spare a live merge-release task from a duplicate cycle reap

@@ -543,8 +543,9 @@ Two limits to know before you register one:
 
 ### agy workers
 
-agy workers run the Google Antigravity CLI (`agy`) headless-first: the duo,
-team, and caucus baton relays serve it. Register one with:
+agy workers run the Google Antigravity CLI (`agy`): the duo, team, and caucus
+baton relays run it headless, and a pane runs agy's interactive TUI. Register
+one with:
 
 ```json
 {
@@ -587,9 +588,16 @@ normal behavior. Other hooks in that file are left as they are. If the file is
 not valid JSON, mat refuses to launch the role and leaves the file in place.
 A workspace `.agents/hooks.json` is not used as the role guard.
 
-Relay delivery, idle detection, and reset in the tmux and local pane drivers
-are not yet adapted to agy's interactive TUI, so choose another pane-backed
-backend for interactive relay drivers.
+A tmux `agy` pane takes relayed work like any other pane: `send-relay <role>
+<file>` and a multi-line inline `send-relay` each land in the composer and are
+submitted once. `mat agents` shows the pane busy while agy's footer reads
+`esc to cancel` (a turn, a running tool, or a model retry) and standby once it
+is back to `? for shortcuts`. `send-relay <role> /clear` runs agy's own
+`/clear`, leaving an empty conversation; the text never reaches the model. A
+skill command such as `$wrapup` is sent as `/wrapup`. A pane left on agy's
+sign-in, onboarding, or workspace-trust screen is reported as blocked on a
+prompt, never as idle. The local pane driver is not adapted to agy; use the tmux driver for
+interactive agy panes.
 
 ### leg workers
 
