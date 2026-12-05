@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.16.0 (2026-12-06)
+
+### Features
+- feat(setup): make agy a setup-capable native-login backend
+
 ## v5.15.0 … v5.12.2 (2026-12-05)
 
 ### Features
