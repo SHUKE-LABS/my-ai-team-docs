@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.17.3 … v5.16.0 (2026-12-06)
+## v5.17.4 … v5.16.0 (2026-12-06)
 
 ### Features
 - feat(setup): make agy a setup-capable native-login backend
@@ -11,6 +11,7 @@ _Generated from release tags._
 ### Fixes
 - fix(hooks): make direct hooks executable and route them to the mode gate
 - fix(test): read the mat-log truncation tail fully before matching the marker
+- fix(ci): settle planned Windows slots whose run already completed green
 
 ### Other Changes
 - test(mat-agent-helpers): model --jq and merge-state graphql in the gh mock
