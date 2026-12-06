@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.17.8 … v5.16.0 (2026-12-06)
+## v5.17.9 … v5.16.0 (2026-12-06)
 
 ### Features
 - feat(setup): make agy a setup-capable native-login backend
@@ -16,6 +16,7 @@ _Generated from release tags._
 - fix(agents): guard Baton claim-timeout gate failures with live status
 - fix(claim): arm the tmux stall watchdog on a direct mat claim
 - fix(agy): scrub SSH transport markers from agy children
+- fix(agy): guard agy 1.5.25 edit_file and write_file tools
 
 ### Other Changes
 - test(mat-agent-helpers): model --jq and merge-state graphql in the gh mock
