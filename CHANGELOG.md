@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.17.5 … v5.16.0 (2026-12-06)
+## v5.17.6 … v5.16.0 (2026-12-06)
 
 ### Features
 - feat(setup): make agy a setup-capable native-login backend
@@ -13,6 +13,7 @@ _Generated from release tags._
 - fix(test): read the mat-log truncation tail fully before matching the marker
 - fix(ci): settle planned Windows slots whose run already completed green
 - fix(tmux): gate agy modal markers on the agy send-class
+- fix(agents): guard Baton claim-timeout gate failures with live status
 
 ### Other Changes
 - test(mat-agent-helpers): model --jq and merge-state graphql in the gh mock
