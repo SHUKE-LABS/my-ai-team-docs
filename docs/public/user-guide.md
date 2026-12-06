@@ -596,10 +596,24 @@ and follow it.
 A pane (for example `mat adhoc -n <agy-nick>`) starts `agy` with the role
 constitution in `<role home>/.gemini/GEMINI.md`, the pane's working directory
 as a workspace, and the startup prompt as its first turn. Before the pane
-starts, mat copies only agy's onboarding-complete flag from your own `.gemini`
-into the role home. It refuses the launch if you have not finished agy's
-onboarding, or if the role constitution is empty or larger than 24,000 bytes,
-the size agy reads before it truncates a rule file.
+starts, mat carries your one-time onboarding answers into the role home and
+nothing else:
+
+- from `~/.gemini/antigravity-cli/cache/onboarding.json`, only the
+  `consumerOnboardingComplete`, `enterpriseOnboardingComplete`, and
+  `onboardingComplete` keys;
+- from `~/.gemini/antigravity-cli/settings.json`, only `colorScheme`.
+
+mat also adds the pane's working directory (for a live pane, the domain and
+worktree directories too) to `trustedWorkspaces` in the role home's own
+`.gemini/antigravity-cli/settings.json`, so agy does not ask whether you trust
+the folder. The role's other settings and earlier trusted folders stay. mat
+never copies your Google account file, your login, your own trusted folders,
+or any other agy state.
+
+It refuses the launch if you have not finished agy's onboarding, if either
+`settings.json` is not valid JSON, or if the role constitution is empty or
+larger than 24,000 bytes, the size agy reads before it truncates a rule file.
 
 Every agy turn passes `--dangerously-skip-permissions`, so agy never stops to
 ask for tool approval, and one `--add-dir` for each workspace the turn may
