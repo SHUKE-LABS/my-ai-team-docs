@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.17.10 (2026-12-07)
+
+### Fixes
+- fix(platform): fail _mat_jq -e closed on blank stdin under jq 1.6
+
 ## v5.17.9 … v5.16.0 (2026-12-06)
 
 ### Features
