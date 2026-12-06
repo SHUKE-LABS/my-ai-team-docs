@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.18.0 … v5.17.10 (2026-12-07)
+## v5.18.1 … v5.17.10 (2026-12-07)
 
 ### Features
 - feat: notify-user sends local files over Telegram
 
 ### Fixes
 - fix(platform): fail _mat_jq -e closed on blank stdin under jq 1.6
+- fix(agy): seed role-pane workspace trust and mirror the onboarding color scheme
 
 ## v5.17.9 … v5.16.0 (2026-12-06)
 
