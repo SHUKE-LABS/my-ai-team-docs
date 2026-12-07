@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.18.2 … v5.17.10 (2026-12-07)
+## v5.19.0 … v5.17.10 (2026-12-07)
 
 ### Features
 - feat: notify-user sends local files over Telegram
+- feat(agy): provision managed statusLine with context and stdin quota display
 
 ### Fixes
 - fix(platform): fail _mat_jq -e closed on blank stdin under jq 1.6
