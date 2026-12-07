@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.19.4 … v5.19.2 (2026-12-08)
+## v5.20.0 … v5.19.2 (2026-12-08)
+
+### Features
+- feat(issues): require an explicit end state on mat issue release
 
 ### Fixes
 - fix(test): reap leaked watchdog and carrier tick sleeps
