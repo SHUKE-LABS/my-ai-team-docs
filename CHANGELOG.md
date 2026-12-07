@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.19.3 … v5.19.2 (2026-12-08)
+## v5.19.4 … v5.19.2 (2026-12-08)
 
 ### Fixes
 - fix(test): reap leaked watchdog and carrier tick sleeps
+- fix(watchdog): fence tmux idle recovery on a closed armed issue
 
 ### Docs
 - docs(agents): arm a bounded probe wake for future external events
