@@ -2486,12 +2486,26 @@ so an agent never blocks waiting for a slow build, test run, or deploy:
 bg-run --cmd "make integration-tests" --milestones 15m,30m,45m --max 60m
 ```
 
-Defaults are `--milestones 15m,30m,45m` and `--max 60m`; durations accept `s`,
-`m`, or `h`. After launching, do useful work or end the turn and wait for the
+Defaults are `--milestones 15m,30m,45m` and `--max 60m`; durations are whole
+numbers with an optional `s`, `m`, or `h` suffix, and `--max` has no 24-hour cap
+(`--max 26h` is valid). After launching, do useful work or end the turn and wait for the
 wake — do not `sleep`, poll, or re-inspect status. The wake carries the
 result-file path, and the persisted result JSON (task id, status, exit code,
 elapsed time, and stdout/stderr tails) can be read when the completion wake
 arrives.
+
+To wait for a future external event, such as a systemd timer's first run, make
+the command a probe that exits 0 once the evidence exists and set `--max` to the
+deadline plus some slack:
+
+```bash
+bg-run --max 26h --cmd 'until systemctl show "<svc>" -P ExecMainExitTimestamp | grep .; do sleep 60; done'
+```
+
+A timeout wake means the evidence never appeared: report that instead of
+silently re-arming. The one exception is a wait longer than a provider or
+deadline lets `--max` cover: say so, then re-arm once with `bg-run --retry`
+(a plain resubmit of the same command is deduplicated).
 
 After the explicit milestones, `bg-run` adds an informational heartbeat every
 15 minutes until the task ends or reaches `--max` (up to a bounded number of
