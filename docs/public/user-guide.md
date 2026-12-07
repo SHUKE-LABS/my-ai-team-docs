@@ -628,6 +628,18 @@ normal behavior. Other hooks in that file are left as they are. If the file is
 not valid JSON, mat refuses to launch the role and leaves the file in place.
 A workspace `.agents/hooks.json` is not used as the role guard.
 
+mat also keeps a `statusLine` entry in the role home's
+`.gemini/antigravity-cli/settings.json` that runs mat's status line. It shows
+the model, the context window used (for example `262k/1.0m (25%)`), the effort
+level, and agy's quota buckets with the percentage used and the local reset
+time, such as `5h 88% @12:00pm | 7d 40% @Jan 5, 9:00am`. The quota comes from
+what agy itself sends the status line, so rendering it makes no network call.
+Disabled buckets are hidden, and a bucket that has not started yet shows no
+reset time. If buckets come from more than one model family, each label keeps
+its prefix, such as `gemini-5h`. The other settings in that file stay as they
+are; if it is not valid JSON, mat refuses to launch the role and leaves the
+file in place.
+
 A tmux `agy` pane takes relayed work like any other pane: `send-relay <role>
 <file>` and a multi-line inline `send-relay` each land in the composer and are
 submitted once. `mat agents` shows the pane busy while agy's footer reads
