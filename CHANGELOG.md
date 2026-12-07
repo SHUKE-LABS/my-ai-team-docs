@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.19.2 (2026-12-08)
+
+### Docs
+- docs(agents): arm a bounded probe wake for future external events
+
 ## v5.19.1 … v5.17.10 (2026-12-07)
 
 ### Features
