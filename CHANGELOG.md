@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.20.3 (2026-12-09)
+
+### Fixes
+- fix(relay): recognize the add-dir trust modal by its refusal shape
+
 ## v5.20.2 … v5.19.2 (2026-12-08)
 
 ### Features

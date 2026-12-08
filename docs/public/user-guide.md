@@ -1611,8 +1611,9 @@ directory. Other self-targeted messages and TUI commands remain refused.
 mat marks the directory trusted in the pane's Claude home before typing the
 command. A running Claude session may still show its add-directory trust
 prompt; the send then selects `Yes, add it` only when the prompt names the
-requested directory with a known `No, exit` or `No, leave it out` choice, and
-otherwise fails without pressing Enter. It then answers only the "Yes, for
+requested directory, offers `Yes, add it`, and has a selected `No, …` choice
+other than `No, cancel` (the wording of that choice varies between Claude Code
+versions). Otherwise it fails without pressing Enter. It then answers only the "Yes, for
 this session" choice. Directories mat passes to Claude at launch with
 `--add-dir` — the `live` worktree directory and a `live --domain` home — are
 trusted the same way before Claude starts. If mat cannot record the trust, the
