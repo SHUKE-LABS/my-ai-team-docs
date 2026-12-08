@@ -960,7 +960,7 @@ defaults. Unless noted, Git resolves them from local to global configuration.
 | `mat.personalSkillsOverride` | — | Let a personal skill override a product skill of the same name | off |
 | `mat.pairIdleCheck` | `MAT_PAIR_IDLE_CHECK` | Enable unified idle-recovery ladders for tmux and Baton; false/0 disables them | on |
 | `mat.stallWatchdog` | `MAT_STALL_WATCHDOG` | Enable unified idle recovery for tmux and Baton, plus tmux human-wait checks; false/0 disables them | on |
-| `mat.devopsHost` | `MAT_DEVOPS_HOST` | ssh host that also receives every `notify-user --action` message (see [Forwarding action messages](#forwarding-action-messages)) | — |
+| `mat.devopsHost` | `MAT_DEVOPS_HOST` | ssh host that also receives every `notify-user --action` message; the reserved value `local` runs `oncall-inbox` on this machine instead (see [Forwarding action messages](#forwarding-action-messages)) | — |
 
 Worktree selection has its own precedence: `MAT_ENABLE_WORKTREE` first (the
 `--worktree` and `--no-worktree` flags set this value for that launch), then
@@ -2354,18 +2354,21 @@ is a signal to you, not a change in routing.
 
 ### Forwarding action messages
 
-You can have a second agent, such as an oncall agent on another machine, see
-every action message too. Set an ssh host alias that works without a password
-prompt:
+You can have a second agent, such as an oncall agent, see every action message
+too. For an agent on another machine, set an ssh host alias that works without
+a password prompt. For an agent on this machine, use the reserved value `local`:
 
 ```bash
 git config --global mat.devopsHost <ssh-alias>   # or export MAT_DEVOPS_HOST
+git config --global mat.devopsHost local         # oncall agent on this machine
 ```
 
 `MAT_DEVOPS_HOST` overrides the git setting. After every `notify-user --action`
-send, mat runs `ssh <ssh-alias> oncall-inbox` and passes the message on standard
-input, exactly as it went to Telegram plus a final newline: the `❗ACTION:` marker
-and header line, then the message on the following lines. Plain `notify-user`
+send, mat runs `ssh <ssh-alias> oncall-inbox`, or plain `oncall-inbox` from
+this machine's `PATH` when the value is `local`, and passes the message on
+standard input, exactly as it went to Telegram plus a final newline: the
+`❗ACTION:` marker and header line, then the message on the following lines.
+`local` never names an ssh alias; every other value does. Plain `notify-user`
 messages are not forwarded. When neither setting is present, nothing changes.
 
 > **Format change.** Earlier releases sent a single line with a pane prefix
@@ -2373,14 +2376,16 @@ messages are not forwarded. When neither setting is present, nothing changes.
 > script that parsed that shape must now read the first line as the header and
 > the rest as the message.
 
-- **`oncall-inbox` is yours to provide.** mat does not ship it. It must be on the
-  remote host's `PATH` for non-interactive ssh commands, which read neither
-  `~/.profile` nor an interactive `~/.bashrc`. It decides how the message reaches
-  the oncall agent.
+- **`oncall-inbox` is yours to provide.** mat does not ship it. For an ssh alias
+  it must be on the remote host's `PATH` for non-interactive ssh commands, which
+  read neither `~/.profile` nor an interactive `~/.bashrc`. For `local` it must
+  be on the `PATH` of the agent that sends the notification. It decides how the
+  message reaches the oncall agent.
 - **The forward does not change the notification result.** Telegram delivery
   comes first and does not depend on the forward. Once accepted, the forward
-  continues after the agent's tool call ends, with a 15-second SSH limit. If a
-  local session has no live owner to accept it, the notification log records a
+  continues after the agent's tool call ends, with a 15-second limit. A missing
+  `oncall-inbox` is recorded as a failed forward. If a local session has no
+  live owner to accept it, the notification log records a
   `carrier-unavailable` failure. Forward failures do not change the Telegram
   message or `notify-user`'s exit status.
 - **Set `MAT_DEVOPS_SELF=1` on the receiving host.** Agents there then never

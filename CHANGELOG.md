@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.20.3 (2026-12-09)
+## v5.21.0 … v5.20.3 (2026-12-09)
+
+### Features
+- feat(notify): forward action messages to a local oncall-inbox
 
 ### Fixes
 - fix(relay): recognize the add-dir trust modal by its refusal shape
