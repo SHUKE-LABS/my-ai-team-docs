@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.20.1 … v5.19.2 (2026-12-08)
+## v5.20.2 … v5.19.2 (2026-12-08)
 
 ### Features
 - feat(issues): require an explicit end state on mat issue release
@@ -11,6 +11,7 @@ _Generated from release tags._
 - fix(test): reap leaked watchdog and carrier tick sleeps
 - fix(watchdog): fence tmux idle recovery on a closed armed issue
 - fix(agents): tell CI-waiting roles a watch wakes only its armer
+- fix(agents): steer dependency waits away from --blocked --question
 
 ### Docs
 - docs(agents): arm a bounded probe wake for future external events
