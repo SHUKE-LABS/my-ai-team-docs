@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.22.0 … v5.20.3 (2026-12-09)
+## v5.22.1 … v5.20.3 (2026-12-09)
 
 ### Features
 - feat(notify): forward action messages to a local oncall-inbox
@@ -10,6 +10,7 @@ _Generated from release tags._
 
 ### Fixes
 - fix(relay): recognize the add-dir trust modal by its refusal shape
+- fix(agents): gate plan prompt renders at the 15000-byte ceiling
 
 ## v5.20.2 … v5.19.2 (2026-12-08)
 
