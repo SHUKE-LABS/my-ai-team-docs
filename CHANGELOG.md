@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.23.2 … v5.22.2 (2026-12-10)
+## v5.23.3 … v5.22.2 (2026-12-10)
 
 ### Features
 - feat(notify): add notify-user --message-file so $ in a body survives the shell
@@ -10,6 +10,7 @@ _Generated from release tags._
 ### Fixes
 - fix(baton): let duo teardown discard baton task control envelopes
 - fix(test): reap the service-lock holder's sleep leaf
+- fix(agents): fit HOME-mapped role renders under the prompt ceiling
 
 ### Docs
 - docs: add native-first rule to code conventions
