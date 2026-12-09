@@ -64,7 +64,9 @@ trust prompt.
 One of those guards shapes the action requests an agent sends you: a
 `notify-user --action` is held until its message either lists what the agent
 already tried under a `Tried:` header or asks for a choice under `Decision:`, so
-an action notification states the attempts or the decision it needs from you. It
+an action notification states the attempts or the decision it needs from you. A
+body sent with `--message-file` is checked the same way: the guard reads the file
+and holds the message when it lacks both headers. It
 covers Claude, Codex, Copilot, and pi agents; OpenCode and freebuff are not
 covered. An agent can bypass it for one command with `MAT_ALLOW_BARE_ACTION=1`.
 
@@ -2320,12 +2322,20 @@ Nothing is delivered for a refused message.
 Agents notify you with `notify-user`:
 
 ```bash
-notify-user [--action|-a] [--file <path>] [--message <text>] [--] "message"
+notify-user [--action|-a] [--file <path>] [--message <text>] [--message-file <path>] [--] "message"
 ```
 
 The message body is normally positional (`notify-user "msg"`). `--action` / `-a`
 marks a message that needs *you* to act. Every other `--*` token is rejected with
 a usage error rather than being sent as text.
+
+A body containing `$`, backticks, or other shell-active characters is safer in a
+file: `--message-file <path>` reads the message verbatim from `<path>`, so a
+price like `$39/月` reaches you exactly as written instead of arriving with the
+`$3` expanded away. It is mutually exclusive with `--message` and with a
+positional body; the file must be a readable regular file, and every conflict or
+missing file is refused with a usage error before anything is sent. Agents write
+the file with a quoted heredoc (`<<'EOF'`) and send in a second command.
 
 `--file <path>` also sends a local file, such as a review build or a log, so you
 can open it on your phone. The message goes out first; the file follows as a
