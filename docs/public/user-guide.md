@@ -1913,8 +1913,9 @@ it or scope-creeping. Before applying a lifecycle state, Live reviews each
 captured ticket for completeness, scope, and size. Capture only — live never
 implements the ticket it files.
 
-Use `live --domain <name> claude`, `live --domain <name> codex`, or
-`live --domain <name> commandcode` to attach a configured domain toolbox home
+Use `live --domain <name> claude`, `live --domain <name> codex`,
+`live --domain <name> commandcode`, or `live --domain <name> agy` to attach a
+configured domain toolbox home
 (its own instructions, skills, and runbooks) while keeping the current
 repository as the primary workspace. The attachment is writable and does not
 require an extra consent gate. Claude discovers the domain home instructions
@@ -1922,7 +1923,9 @@ natively. Codex and commandcode receive `--add-dir` for access, and mat folds
 the domain root's non-empty `AGENTS.override.md`, otherwise `AGENTS.md`
 (Codex), or `.commandcode/AGENTS.md` (commandcode) into one managed block in
 the role instructions, because neither auto-loads the domain file from
-`--add-dir`.
+`--add-dir`. agy receives `--add-dir`, loads the domain's `AGENTS.md` and
+`GEMINI.md` natively, and records the domain as a trusted workspace in the role's
+own agy settings, so no trust prompt appears.
 
 ### The `--lean` startup profile
 
@@ -1960,6 +1963,9 @@ mat live --lean claude             # thereafter
 
 mat live --domain platform codex   # once, to prepare the domain-aware home
 mat live --domain platform --lean codex # thereafter
+
+mat live --domain platform agy     # once, to prepare the domain-aware home
+mat live --domain platform --lean agy   # thereafter
 ```
 
 Lean shares the worktree across runs and reuses the existing home verbatim
