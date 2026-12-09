@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.22.2 (2026-12-10)
+
+### Fixes
+- fix(baton): let duo teardown discard baton task control envelopes
+
 ## v5.22.1 … v5.20.3 (2026-12-09)
 
 ### Features
