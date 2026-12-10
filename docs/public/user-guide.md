@@ -2055,14 +2055,37 @@ A lean run does not expose credentials or other secret environment values
 to the agent; the initial prompt is generated locally and contains only
 the checkout path the operator themselves named on the command line.
 
+### A live conversation without a terminal
+
+`mat live --headless [backend]` starts an operator-driven live conversation with
+no tmux pane and no foreground process: it prints the session name and exits.
+It requires the baton driver (with its host service) and a git repository;
+launches elsewhere refuse before creating anything. Converse by sending
+messages to the session:
+
+```bash
+mat baton send <session> live "<your message>"
+```
+
+Every message becomes one headless turn running the same live constitution an
+interactive session would — a project `.my-ai-team/live.md` override still wins
+first — and all turns share one continuous transcript, so the agent remembers
+the whole conversation. The turn runs in the checkout you launched from: no
+snapshot, no worktree, nothing to clean up afterwards.
+
+End the session with `mat baton stop <session>` or `mat baton teardown
+<session>`. `wake`, `pause`, `resume`, and `restart` are refused for a headless
+live session, and `--headless` cannot be combined with `--domain` or `--lean`.
+
 ### Running a mode in the foreground
 
 To run `explore`, `live`, or `audit` as a foreground process in the current
 terminal without creating a tmux session, set
 `git config [--local|--global] mat.driver local`. `mat.driver baton` runs those
-same single-agent modes the same way, with one exception: the resident
-auto-refine worker, which under baton has an engine of its own (see Explore
-mode) and runs headless in the launching terminal. Only one foreground `audit`
+same single-agent modes the same way, with two exceptions that keep baton's
+headless engine: the resident auto-refine worker (see Explore mode) and
+`mat live --headless` (see the previous section), both of which run headless
+over the baton transport. Only one foreground `audit`
 runs per host at a time, and wakes are delivered into that terminal rather than
 into a pane. If a later launch reports the singleton as already running and the
 recorded supervisor's liveness is unprovable, `mat local-state clear <state-file>` clears

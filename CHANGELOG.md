@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.23.3 … v5.22.2 (2026-12-10)
+## v5.24.0 … v5.22.2 (2026-12-10)
 
 ### Features
 - feat(notify): add notify-user --message-file so $ in a body survives the shell
+- feat(live): operator-driven headless live conversation over baton
 
 ### Fixes
 - fix(baton): let duo teardown discard baton task control envelopes
