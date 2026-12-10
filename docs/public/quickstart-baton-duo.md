@@ -160,6 +160,8 @@ queue uses Baton’s message ID as its stable identity and records these states:
 
 If a host disappears, queued work is replayed once, acknowledged work is
 retired, and completed work is finalized without running the backend again.
+Work that a role is still handling stays with that role until the role is
+gone, so a restart never takes work away from a role that is still running it.
 Claimed or ambiguous work is preserved for review with a
 durable reason; recovery never starts a worker automatically. A duplicate
 acknowledged message is a no-op. Teardown removes the queue only when all
