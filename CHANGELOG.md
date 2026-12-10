@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.24.5 (2026-12-11)
+
+### Performance
+- perf: make relay-runtime sourcing process-free
+
 ## v5.24.4 … v5.22.2 (2026-12-10)
 
 ### Features
