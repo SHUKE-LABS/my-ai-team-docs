@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.24.3 … v5.22.2 (2026-12-10)
+## v5.24.4 … v5.22.2 (2026-12-10)
 
 ### Features
 - feat(notify): add notify-user --message-file so $ in a body survives the shell
@@ -17,6 +17,7 @@ _Generated from release tags._
 ### Performance
 - perf(backlog): bound mat backlog --json to a fixed number of process calls
 - perf(console): stop the fleet status poll while no browser is connected
+- perf(console): source only the GitHub-auth closure in the lifecycle bridge
 
 ### Docs
 - docs: add native-first rule to code conventions
