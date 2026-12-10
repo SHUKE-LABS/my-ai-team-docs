@@ -1779,7 +1779,9 @@ fresh child per ticket, parks on relay wakes when idle, and never implements,
 opens PRs, or merges. While parked, the pane shows an explicit
 `explore auto-refine [<backend>] parked` status line — the finished child's
 last screen is cleared — and the pane border counts down `↻ mm:ss` to the next
-poll check, so a waiting worker is never mistaken for a dead one.
+poll check, refreshed at tmux's `status-interval`, so a waiting worker is never
+mistaken for a dead one. A headless (`mat.driver = local`) session has no pane
+border and shows no countdown.
 
 It skips an issue already associated with an open PR, and also leaves the issue
 alone when that association cannot be verified; a later pass can reconsider it.
