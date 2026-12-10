@@ -1186,6 +1186,9 @@ it will only read handoff files from the scratch directory, never an arbitrary
 path a message names. New messages appear within a few seconds without a
 reload.
 
+The console reads the fleet only while a page is connected. With no page open
+it stops reading, and it reads the fleet again as soon as a page comes back.
+
 Timeline messages are labelled with names rather than transport identities.
 Each role message is named for the role that sent or received it (`dev`,
 `reviewer`, `proposer`, and so on), including older sessions whose messages
