@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.24.5 (2026-12-11)
+## v5.25.0 … v5.24.5 (2026-12-11)
+
+### Features
+- feat: render the relay-poll countdown in the pane border
 
 ### Performance
 - perf: make relay-runtime sourcing process-free
