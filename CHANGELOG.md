@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.25.2 … v5.24.5 (2026-12-11)
+## v5.25.3 … v5.24.5 (2026-12-11)
 
 ### Features
 - feat: render the relay-poll countdown in the pane border
@@ -13,6 +13,7 @@ _Generated from release tags._
 ### Performance
 - perf: make relay-runtime sourcing process-free
 - perf(hooks): parse each Bash command once per PreToolUse call
+- perf(hooks): parse the Codex PreToolUse event once
 
 ## v5.24.4 … v5.22.2 (2026-12-10)
 
