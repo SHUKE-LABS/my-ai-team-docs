@@ -2,11 +2,12 @@
 
 _Generated from release tags._
 
-## v5.28.0 … v5.26.4 (2026-12-12)
+## v5.29.0 … v5.26.4 (2026-12-12)
 
 ### Features
 - feat(baton): add the issue routing metadata contract
 - feat(license-gate): POST /report files install reports via a dedicated GitHub App
+- feat(baton): headless adhoc baton worker and launch/teardown primitives
 
 ### Fixes
 - fix(review): classify operator-only ACs as non-closing contract work
