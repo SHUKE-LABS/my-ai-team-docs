@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.25.4 … v5.24.5 (2026-12-11)
+## v5.26.0 … v5.24.5 (2026-12-11)
 
 ### Features
 - feat: render the relay-poll countdown in the pane border
+- feat(release): record the Bash line count per changelog group
 
 ### Fixes
 - fix(dispatch): resolve the payload root without MY_AI_TEAM_ROOT
