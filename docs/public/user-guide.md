@@ -1867,6 +1867,14 @@ waking an agent when nothing changed. When a merge is found, the session
 refreshes its worktree and performs checkpoint reconciliation before the next
 audit pass.
 
+Between passes, a tmux audit pane's top border shows `standby +HH:MM:SS` since
+the last pass ended and `↻ mm:ss` to the next heartbeat, after the unchanged
+pane title. tmux refreshes both at its `status-interval`; nothing ticks per
+second, and a queued wake still starts the next pass at once. A headless
+(`mat.driver = local`) audit has no pane border and shows neither timer. An
+audit session started before this release keeps its old border until it is
+recreated.
+
 ### Caucus mode
 
 `caucus` starts a repo-scoped, 2-agent deliberation: a proposer and a challenger
@@ -2555,6 +2563,11 @@ deadline plus some slack:
 ```bash
 bg-run --max 26h --cmd 'until systemctl show "<svc>" -P ExecMainExitTimestamp | grep .; do sleep 60; done'
 ```
+
+In a tmux session, the calling pane's top border shows `bg-run ↻ mm:ss` until
+the task's `--max` deadline, after the unchanged pane title. tmux refreshes it at
+its `status-interval`, and it disappears when the task ends. Baton and headless
+sessions show no countdown.
 
 A timeout wake means the evidence never appeared: report that instead of
 silently re-arming. The one exception is a wait longer than a provider or
