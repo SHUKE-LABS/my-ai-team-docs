@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.26.5 … v5.26.4 (2026-12-12)
+## v5.27.0 … v5.26.4 (2026-12-12)
+
+### Features
+- feat(baton): add the issue routing metadata contract
 
 ### Fixes
 - fix(review): classify operator-only ACs as non-closing contract work
