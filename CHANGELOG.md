@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.26.1 … v5.24.5 (2026-12-11)
+## v5.26.2 … v5.24.5 (2026-12-11)
 
 ### Features
 - feat: render the relay-poll countdown in the pane border
@@ -11,6 +11,7 @@ _Generated from release tags._
 ### Fixes
 - fix(dispatch): resolve the payload root without MY_AI_TEAM_ROOT
 - fix(pair-view): name the real preflight failure in the placement refusal
+- fix(pair-view): name the available line ranges in the focus refusal
 
 ### Refactors
 - refactor: render bg-run and audit standby timers in the pane border
