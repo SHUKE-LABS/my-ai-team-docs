@@ -1425,7 +1425,9 @@ window and every target is highlighted; a later focus clears the previous
 highlight. A target that names a file or a line the loaded diff does not
 contain is refused with a one-line reason — a range or a list is refused
 whole, never narrowed to the lines that happen to exist — and the current
-highlight stays where it was.
+highlight stays where it was. The reason also names the line ranges the
+addressed side does have in the loaded diff, so one retry with a valid spec
+is enough.
 
 A focus can carry a label that names what is being discussed:
 
