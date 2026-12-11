@@ -1380,6 +1380,10 @@ http://127.0.0.1:53187/
 mat pair-view: placement refused: wmctrl is required to place the window
 ```
 
+On Windows that line names the cause the placement helper actually hit — a
+display it could not read, a terminal window that is gone, or the helper's own
+error — so you know which one to fix.
+
 The URL is always printed, and the command always succeeds: the viewer is up
 either way.
 

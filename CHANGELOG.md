@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.25.3 … v5.24.5 (2026-12-11)
+## v5.25.4 … v5.24.5 (2026-12-11)
 
 ### Features
 - feat: render the relay-poll countdown in the pane border
 
 ### Fixes
 - fix(dispatch): resolve the payload root without MY_AI_TEAM_ROOT
+- fix(pair-view): name the real preflight failure in the placement refusal
 
 ### Performance
 - perf: make relay-runtime sourcing process-free
