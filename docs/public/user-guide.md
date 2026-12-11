@@ -1517,6 +1517,16 @@ stays listed but is marked `!` with a note naming the pull request or the
 unreadable state: `mat next-work` does not claim it. In `--json` output the
 same note appears in the issue's `notes`.
 
+In `--json` output every issue also carries a `routing` object, derived from
+the ticket's labels: `tier` (`S`, `M`, or `L` — the size, from a `size:S|M|L`
+label), `topology_hint` (`adhoc`, `duo`, `team`, or `null` — from a
+`topology:adhoc|duo|team` label), `escalated_from_adhoc` (true when the
+ticket carries `escalated:from-adhoc`), and `source` — where the routing came
+from: `conflict-tier-fallback`, `escalated-from-adhoc`, `conflict-highest`,
+`topology-hint`, `size-label`, or `default-unlabeled` (no routing label at
+all). `mat issue route <number> --json` prints the same object for a single
+ticket.
+
 ### `mat doctor`
 
 Use one read-only command to name every unmet prerequisite:
