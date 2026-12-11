@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.26.4 (2026-12-12)
+## v5.26.5 … v5.26.4 (2026-12-12)
 
 ### Fixes
 - fix(review): classify operator-only ACs as non-closing contract work
+- fix(headless): record the launch-bound GitHub credential source
 
 ## v5.26.3 … v5.24.5 (2026-12-11)
 
