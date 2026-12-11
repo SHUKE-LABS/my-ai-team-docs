@@ -119,6 +119,10 @@ It is non-interactive and safe to rerun:
   once to sign in and finish its onboarding).
 - `--make-default` sets `git config --global mat.defaultBackend <kind>` after
   the registry write succeeds.
+- A registry you keep under version control as a symlink stays a symlink: the
+  reconciled registry is written to the file the link points at, so the link
+  and your checkout stay in sync. A link that dangles, loops, or points at a
+  directory is rejected with a diagnostic and nothing is changed.
 - Fail-closed: an unsupported or manual-registration kind, or a malformed
   existing `backends.json`, exits non-zero with a diagnostic and changes
   nothing.
