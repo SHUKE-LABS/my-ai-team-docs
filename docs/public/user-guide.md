@@ -1624,6 +1624,12 @@ To send a handoff directly to a pane, `send-relay %<pane-id> <handoff-file>`
 also works outside a tmux client, such as from an SSH shell. Role-word targets
 such as `reviewer` still require a tmux client.
 
+To send to a Baton-hosted role from any sender driver, use the explicit target
+form `send-relay baton:<session>:<role> <handoff-file>`. The session and role
+must exist in the Baton session's own state and mailbox; an unknown session or
+role is refused before anything is enqueued. The complete Baton address is
+also used to prevent duplicate handoffs between sessions.
+
 ### Claude session directories
 
 Claude keeps Bash's working directory only inside the session's configured
