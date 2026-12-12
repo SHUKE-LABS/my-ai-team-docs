@@ -646,6 +646,14 @@ its prefix, such as `gemini-5h`. The other settings in that file stay as they
 are; if it is not valid JSON, mat refuses to launch the role and leaves the
 file in place.
 
+Set `context_window_size` on the backend entry to make agy compact earlier
+than its model's full window. mat passes the value to agy as
+`AGY_CLI_AUTO_COMPACT_OVERRIDE`, in tokens: `256000`, or the `k`/`m` shorthand
+(`350k`, `1m`), which mat turns into `350000` and `1000000`. Omit it and agy
+keeps its own default window. The status line then shows the window the
+session actually compacts at, such as `150k/256k (58%)`, and the percentage
+tracks that window instead of the model's full one.
+
 A tmux `agy` pane takes relayed work like any other pane: `send-relay <role>
 <file>` and a multi-line inline `send-relay` each land in the composer and are
 submitted once. `mat agents` shows the pane busy while agy's footer reads
