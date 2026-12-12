@@ -2,13 +2,16 @@
 
 _Generated from release tags._
 
-## v5.32.0 … v5.31.1 (2026-12-13)
+## v5.32.1 … v5.31.1 (2026-12-13)
 
 ### Features
 - feat(agy): wire context_window_size to AGY_CLI_AUTO_COMPACT_OVERRIDE
 
 ### Refactors
 - refactor(agents): deduplicate inline shared blocks and tighten shared fragments
+
+### Other Changes
+- test(review): repin hygiene assertions
 
 ## v5.31.0 … v5.26.4 (2026-12-12)
 
