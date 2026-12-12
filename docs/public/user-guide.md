@@ -1745,6 +1745,56 @@ remote. If the remote is unreachable, the failure is reported on stderr and the
 local commit is kept — a network problem never loses a note, and the command
 still succeeds.
 
+### `mat secretary init` — a secretary home
+
+A secretary is a live agent that coordinates work across repositories, hosts,
+and people rather than implementing it. `mat secretary init` scaffolds the home
+such an agent works from: a role constitution, an agenda, the daily-review
+prompt, and an inventory of what the home watches.
+
+```bash
+mat secretary init ~/secretary --origin owner/secretary-home
+mat secretary init ~/secretary --origin owner/secretary-home \
+    --backend claude --review-at 08:30
+```
+
+| Option | Meaning |
+|---|---|
+| `--origin <owner/name>` | The GitHub repository the home is published to. Required. |
+| `--backend <name>` | The backend the home runs on. Defaults to your `mat.defaultBackend`. |
+| `--review-at HH:MM` | The time of day the daily review runs, in 24-hour form. Defaults to `08:30`. |
+
+The command writes five files:
+
+| File | What it holds |
+|---|---|
+| `AGENTS.md` | The role constitution: what a secretary may and may not do. |
+| `CLAUDE.md` | A one-line pointer to `AGENTS.md`, so a Claude home loads the same role. |
+| `agenda/todo.md` | The agenda — one line per item, most urgent first, owner named. |
+| `agenda/daily-review.md` | The prompt the daily review runs. |
+| `inventory.md` | The repositories, hosts, and people the home watches. |
+
+It then commits them, records the backend and the review time in the home's own
+Git config, and attaches the origin: an existing repository is adopted and
+pushed to, and a repository that does not exist yet is created private with the
+home as its source.
+
+`--origin` is required because a mat launch binds a GitHub account to the
+repository it works in and refuses to start without one. The account is the one
+your owner map names for that owner; failing that, the active logged-in
+account, and then the remaining logged-in accounts in turn. An account whose
+credential is unavailable is skipped, so a stale map or a revoked account falls
+through to the next one.
+
+The command refuses before it writes anything when the target directory is not
+empty, when `--origin` is missing or is not a GitHub `owner/name`, or when
+`--review-at` is not a 24-hour `HH:MM` time. A Git repository already in the
+target directory is adopted rather than refused.
+
+The home is an ordinary repository: edit the agenda, edit the inventory, and
+commit. `mat secretary init` scaffolds and publishes the home — it starts no
+scheduler and no agent by itself.
+
 ## Modes
 
 Choose a mode that matches the work:
