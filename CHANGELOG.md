@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.31.1 (2026-12-13)
+
+### Refactors
+- refactor(agents): deduplicate inline shared blocks and tighten shared fragments
+
 ## v5.31.0 … v5.26.4 (2026-12-12)
 
 ### Features
