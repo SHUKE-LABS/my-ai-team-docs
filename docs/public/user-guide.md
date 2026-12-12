@@ -2110,6 +2110,32 @@ End the session with `mat baton stop <session>` or `mat baton teardown
 <session>`. `wake`, `pause`, `resume`, and `restart` are refused for a headless
 live session, and `--headless` cannot be combined with `--domain` or `--lean`.
 
+### An ad hoc conversation without a terminal
+
+`mat adhoc --headless [backend]` starts an ad hoc conversation with no tmux
+pane and no foreground process: it prints the session name and exits. It
+requires the baton driver (with its host service) and a git repository;
+launches elsewhere refuse before creating anything. Converse by sending
+messages to the session:
+
+```bash
+mat baton send <session> adhoc "<your message>"
+```
+
+Every message becomes one headless turn running the same ad hoc constitution
+an interactive session would, and all turns share one continuous transcript, so
+the agent remembers the whole conversation. The turn runs in a worktree of its
+own, so your own checkout is never touched — remove it with `mat
+remove-worktree <path>` once the session is done.
+
+`mat baton status --json` reports the session as an `adhoc` session with a
+single role, `adhoc`, and shows where it runs. End the session with `mat baton
+stop <session>` or `mat baton teardown <session>`.
+
+The flag belongs to `mat adhoc` alone: `mat team --headless` and `mat duo
+--headless` are refused. A plain `mat adhoc` is unchanged — it still opens the
+ordinary single interactive session.
+
 ### Running a mode in the foreground
 
 To run `explore`, `live`, or `audit` as a foreground process in the current
