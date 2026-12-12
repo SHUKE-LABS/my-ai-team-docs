@@ -34,7 +34,7 @@ not replace one.
 | Windows Git Bash | Supported |
 | WSL2 | Supported — installs like Linux; see the [WSL2 quickstart](quickstart-wsl2.md) |
 
-Commercial install (the LemonSqueezy release tarball, first install and
+Commercial install (the release tarball, first install and
 `mat upgrade` alike) works on every supported platform above. The tarball ships
 its symlinks resolved to file copies, so Windows Git Bash needs no elevation or
 Developer Mode; a tarball built before that change is refused there fail-closed
@@ -67,9 +67,9 @@ and refund details.
 
 ## How does licensing work?
 
-Licensing uses one honor-system LemonSqueezy **license key**. It is not DRM or
-GitHub org membership. It unlocks **upgrades** but does not gate an
-already-installed copy:
+Licensing uses one honor-system **license key** — a LemonSqueezy or Polar key,
+depending on when you bought. It is not DRM or GitHub org membership. It
+unlocks **upgrades** but does not gate an already-installed copy:
 
 - `mat activate <LICENSE_KEY>` — activates the key on this machine and records it
   locally. Activating on more machines than the license's activation limit is
@@ -105,7 +105,7 @@ Day-to-day runtime makes **zero network calls**:
   *only* at `mat upgrade` time.
 - **License verbs** — `mat activate`, `mat upgrade` (including
   `mat upgrade --check`, `--list`, and `--to`), `mat license deactivate` — talk
-  to LemonSqueezy and
+  to your license provider (LemonSqueezy or Polar, depending on your key) and
   the release Worker, whose endpoint ships inside the release rather than as
   buyer configuration. That is the only outbound traffic the entitlement path
   makes. Update discovery is a verb you run, never a background poll.

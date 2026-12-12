@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.30.0 … v5.26.4 (2026-12-12)
+## v5.31.0 … v5.26.4 (2026-12-12)
 
 ### Features
 - feat(baton): add the issue routing metadata contract
 - feat(license-gate): POST /report files install reports via a dedicated GitHub App
 - feat(baton): headless adhoc baton worker and launch/teardown primitives
 - feat(baton): wire `mat adhoc --headless` and the adhoc status kind
+- feat(license): activate and validate Polar (MAT-) keys in mat and license-gate
 
 ### Fixes
 - fix(review): classify operator-only ACs as non-closing contract work
