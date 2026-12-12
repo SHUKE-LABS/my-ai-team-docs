@@ -82,7 +82,10 @@ startup. When `mat` registers or refreshes the endpoint, it privately saves
 the configured backend CLIs when those values are available. A later launch
 from a shell where one is absent preserves the earlier saved value; restart the
 host service after changing it. The saved files are private to the endpoint
-and mode `0600`.
+and are mode `0600` on POSIX hosts. Windows Git Bash `noacl` NTFS mounts cannot
+expose that POSIX mode after `chmod`; there, the live capability check uses the
+manifest's readability and advertised CLI/gateway entries instead, and still
+refuses missing capabilities.
 
 Before `duo` or `team` creates a worktree, mailbox, or session state, it checks
 the live service's advertised CLI and shared gateway capabilities. An existing
