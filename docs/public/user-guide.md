@@ -3131,8 +3131,9 @@ mat upgrade --verbose     # show the full installation trace
 ```
 
 `mat upgrade` needs an activated machine (`mat activate <LICENSE_KEY>`, once per
-host). It validates the license, fetches a signed release tarball, and installs
-it in place over `~/.local/share/my-ai-team/`; your configuration and agent homes
+host — the key may come from LemonSqueezy or Polar; `mat` takes either). It
+validates the license, fetches a signed release tarball, and installs it in
+place over `~/.local/share/my-ai-team/`; your configuration and agent homes
 are untouched. Plain `mat` and every mode invocation never touch the network.
 
 An upgrade prints very little by default: one line saying the installation

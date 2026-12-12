@@ -75,7 +75,7 @@ You also need:
 
 ## 2. Obtain and install
 
-Your LemonSqueezy purchase grants a downloadable product file — the release
+Your purchase grants a downloadable product file — the release
 tarball — plus a license key. Download the tarball, extract it, and run the
 bundled installer (substitute your actual downloaded filename for
 `mat.tar.gz`):
