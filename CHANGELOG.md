@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.35.1 … v5.31.1 (2026-12-13)
+## v5.35.2 … v5.31.1 (2026-12-13)
 
 ### Features
 - feat(agy): wire context_window_size to AGY_CLI_AUTO_COMPACT_OVERRIDE
@@ -14,6 +14,7 @@ _Generated from release tags._
 - fix(baton): accept readable capability manifests on Windows noacl
 - fix(relay): route explicit Baton targets by destination
 - fix(duo): honor baton prompt project root
+- fix(issues): pin repository for API calls
 
 ### Refactors
 - refactor(agents): deduplicate inline shared blocks and tighten shared fragments
