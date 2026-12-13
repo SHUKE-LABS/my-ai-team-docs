@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.39.7 … v5.39.1 (2026-12-14)
+## v5.39.8 … v5.39.1 (2026-12-14)
 
 ### Fixes
 - fix(baton): persist duo recovery state path
@@ -11,6 +11,7 @@ _Generated from release tags._
 - fix(pair-view): stop on replaced server records
 - fix(user-config): bound context_window_size by magnitude before the k/m expansion
 - fix(user-config): read context_window_size in base 10
+- fix(baton): route service-host state lookups through ledger
 
 ### Refactors
 - refactor(agents): add recency-anchored non-negotiable gates footer
