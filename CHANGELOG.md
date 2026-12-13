@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.39.8 … v5.39.1 (2026-12-14)
+## v5.40.0 … v5.39.1 (2026-12-14)
+
+### Features
+- feat(secretary): Task Scheduler autostart and daily review on Windows
 
 ### Fixes
 - fix(baton): persist duo recovery state path

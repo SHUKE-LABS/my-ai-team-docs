@@ -1830,6 +1830,16 @@ minute. A review missed while the Mac sleeps runs once when the user session
 wakes. The launchd user GUI domain must be available. Re-running `enable`
 replaces the existing registrations, so a changed review time takes effect.
 
+On Windows, `enable` registers two scheduled tasks. `mat-secretary` starts the
+session when you sign in; run `enable` from an elevated shell and it registers
+a boot start instead, so the session comes up with no sign-in.
+`mat-secretary-review` runs the review every day at the configured time, and a
+review missed while the machine was off runs once at the next opportunity. The
+scheduled start runs the headless live session through the baton driver, so
+`enable` refuses while the resolved `mat.driver` is anything else. A secretary
+home path containing a single quote or a percent sign is refused: the Windows
+launchers cannot carry either character.
+
 `status` reports the enabled home, service and scheduler state, the next review,
 and whether the live session is up. `disable` removes the service and scheduler
 registrations but deliberately leaves an existing live session running:
@@ -1839,7 +1849,7 @@ mat secretary disable
 ```
 
 `start` and `review` work on every supported mat platform. Scheduling is
-available on Linux and macOS; Windows scheduling is not currently available.
+available on Linux, macOS, and Windows.
 
 ## Modes
 
