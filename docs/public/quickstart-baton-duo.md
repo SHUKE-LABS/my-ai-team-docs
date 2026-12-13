@@ -383,6 +383,12 @@ action alert naming the session, role, and error. Different errors remain
 visible and retry on the usual cadence. The pollers keep running while wakes
 are paused; restarting a poller or adding ready work does not clear the pause.
 
+A provider quota, rate-limit, or overload error is different: the worker
+cannot run until the provider recovers, so it pauses nothing. The role keeps
+its automatic wakes and is re-driven on a backoff instead, and the operator is
+alerted once, after the wait has lasted 6 hours. A wait that ends clears
+itself, and a later outage starts a new wait with its own 6-hour allowance.
+
 Repair the reported cause, then run `mat baton restart <session>` to replace
 its role services and allow another attempt. A change to the session's recorded
 GitHub auth binding also allows another attempt. A successful manually submitted
