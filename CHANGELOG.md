@@ -2,11 +2,12 @@
 
 _Generated from release tags._
 
-## v5.39.2 … v5.39.1 (2026-12-14)
+## v5.39.3 … v5.39.1 (2026-12-14)
 
 ### Fixes
 - fix(baton): persist duo recovery state path
 - fix(baton): route team recovery to failed backend role
+- fix(statusline): isolate regression cache runs
 
 ## v5.39.0 … v5.31.1 (2026-12-13)
 
