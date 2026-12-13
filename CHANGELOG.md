@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.37.0 … v5.31.1 (2026-12-13)
+## v5.37.1 … v5.31.1 (2026-12-13)
 
 ### Features
 - feat(agy): wire context_window_size to AGY_CLI_AUTO_COMPACT_OVERRIDE
@@ -17,6 +17,7 @@ _Generated from release tags._
 - fix(relay): route explicit Baton targets by destination
 - fix(duo): honor baton prompt project root
 - fix(issues): pin repository for API calls
+- fix(pair-view): stop the viewer server when its state dir is removed
 
 ### Refactors
 - refactor(agents): deduplicate inline shared blocks and tighten shared fragments
