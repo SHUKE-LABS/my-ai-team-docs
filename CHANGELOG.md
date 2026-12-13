@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.35.3 … v5.31.1 (2026-12-13)
+## v5.36.0 … v5.31.1 (2026-12-13)
 
 ### Features
 - feat(agy): wire context_window_size to AGY_CLI_AUTO_COMPACT_OVERRIDE
 - feat(statusline): wrap at segment boundaries on narrow panes
 - feat(secretary): mat secretary init scaffolds a home repository
 - feat(agents): add plan-gate ## Assumptions guardrail and shared plan/impl templates
+- feat(secretary): add live scheduling commands
 
 ### Fixes
 - fix(baton): accept readable capability manifests on Windows noacl

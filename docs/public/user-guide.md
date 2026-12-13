@@ -1795,6 +1795,42 @@ The home is an ordinary repository: edit the agenda, edit the inventory, and
 commit. `mat secretary init` scaffolds and publishes the home — it starts no
 scheduler and no agent by itself.
 
+### Running and scheduling a secretary
+
+Use `start` to bring the home's headless live session up. Use `review` to start
+it when necessary and send the exact daily-review prompt to the live session:
+
+```bash
+mat secretary start ~/secretary
+mat secretary review ~/secretary
+```
+
+After initialization, Linux users can enable one secretary home per OS user:
+
+```bash
+mat secretary enable ~/secretary
+mat secretary status
+```
+
+`enable` installs a systemd user service that starts the session and a
+persistent daily timer that runs the review at the home's configured
+`mat.secretary.reviewAt` time. The user systemd manager must be available.
+Enable lingering for the user when the machine should continue running the
+service after logout; `mat secretary enable` requests this with `loginctl` on a
+best-effort basis.
+
+`status` reports the enabled home, service and timer state, the next review,
+and whether the live session is up. `disable` removes the service and timer
+but deliberately leaves an existing live session running:
+
+```bash
+mat secretary disable
+```
+
+`start` and `review` work on every supported mat platform. Scheduling is
+currently Linux-only; `enable` and `disable` refuse on macOS and Windows until
+their native scheduler backends are available.
+
 ## Modes
 
 Choose a mode that matches the work:
