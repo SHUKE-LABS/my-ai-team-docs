@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.38.0 … v5.31.1 (2026-12-13)
+## v5.38.1 … v5.31.1 (2026-12-13)
 
 ### Features
 - feat(agy): wire context_window_size to AGY_CLI_AUTO_COMPACT_OVERRIDE
@@ -26,6 +26,7 @@ _Generated from release tags._
 ### Other Changes
 - test(review): repin hygiene assertions
 - test(workflow): align audit ticket cap wording
+- test(shell-quoting-check): pin Windows arm fixtures
 
 ## v5.31.0 … v5.26.4 (2026-12-12)
 
