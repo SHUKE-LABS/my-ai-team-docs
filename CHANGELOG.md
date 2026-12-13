@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.37.1 … v5.31.1 (2026-12-13)
+## v5.38.0 … v5.31.1 (2026-12-13)
 
 ### Features
 - feat(agy): wire context_window_size to AGY_CLI_AUTO_COMPACT_OVERRIDE
@@ -11,6 +11,7 @@ _Generated from release tags._
 - feat(agents): add plan-gate ## Assumptions guardrail and shared plan/impl templates
 - feat(secretary): add live scheduling commands
 - feat(baton): wait out a provider quota instead of paging the operator
+- feat(secretary): add macOS launchd scheduling
 
 ### Fixes
 - fix(baton): accept readable capability manifests on Windows noacl

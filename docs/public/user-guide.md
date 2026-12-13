@@ -1808,31 +1808,38 @@ mat secretary start ~/secretary
 mat secretary review ~/secretary
 ```
 
-After initialization, Linux users can enable one secretary home per OS user:
+After initialization, Linux and macOS users can enable one secretary home per OS
+user:
 
 ```bash
 mat secretary enable ~/secretary
 mat secretary status
 ```
 
-`enable` installs a systemd user service that starts the session and a
+On Linux, `enable` installs a systemd user service that starts the session and a
 persistent daily timer that runs the review at the home's configured
 `mat.secretary.reviewAt` time. The user systemd manager must be available.
 Enable lingering for the user when the machine should continue running the
 service after logout; `mat secretary enable` requests this with `loginctl` on a
 best-effort basis.
 
-`status` reports the enabled home, service and timer state, the next review,
-and whether the live session is up. `disable` removes the service and timer
-but deliberately leaves an existing live session running:
+On macOS, `enable` writes and bootstraps two LaunchAgents in
+`~/Library/LaunchAgents`: one starts the session when the user logs in, and the
+other runs the review at the configured `mat.secretary.reviewAt` hour and
+minute. A review missed while the Mac sleeps runs once when the user session
+wakes. The launchd user GUI domain must be available. Re-running `enable`
+replaces the existing registrations, so a changed review time takes effect.
+
+`status` reports the enabled home, service and scheduler state, the next review,
+and whether the live session is up. `disable` removes the service and scheduler
+registrations but deliberately leaves an existing live session running:
 
 ```bash
 mat secretary disable
 ```
 
 `start` and `review` work on every supported mat platform. Scheduling is
-currently Linux-only; `enable` and `disable` refuse on macOS and Windows until
-their native scheduler backends are available.
+available on Linux and macOS; Windows scheduling is not currently available.
 
 ## Modes
 
