@@ -1463,6 +1463,9 @@ the page that is already open, through the same server. To stop it:
 mat pair-view close
 ```
 
+The viewer stops on its own once the session's temporary files are cleaned up,
+so an abandoned viewer does not keep running.
+
 The viewer is deliberately local and unauthenticated, so do not expose its port
 beyond your own machine.
 
