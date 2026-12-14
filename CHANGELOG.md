@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.40.2 (2026-12-15)
+
+### Fixes
+- fix(baton): source the duo recovery ledger without forking
+
 ## v5.40.1 … v5.39.1 (2026-12-14)
 
 ### Features
