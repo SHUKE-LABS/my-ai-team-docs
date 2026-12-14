@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.40.4 … v5.40.2 (2026-12-15)
+## v5.40.5 … v5.40.2 (2026-12-15)
 
 ### Fixes
 - fix(baton): source the duo recovery ledger without forking
@@ -10,6 +10,7 @@ _Generated from release tags._
 ### Other Changes
 - ci(path-router): route an internal path edits to platform_test.sh
 - test(next-work): assert the sandbox devops skip audit line
+- test(release-stale-locks): name the Baton verdict fixture like production
 
 ## v5.40.1 … v5.39.1 (2026-12-14)
 
