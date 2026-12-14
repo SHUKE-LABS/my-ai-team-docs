@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.40.3 … v5.40.2 (2026-12-15)
+## v5.40.4 … v5.40.2 (2026-12-15)
 
 ### Fixes
 - fix(baton): source the duo recovery ledger without forking
 
 ### Other Changes
 - ci(path-router): route an internal path edits to platform_test.sh
+- test(next-work): assert the sandbox devops skip audit line
 
 ## v5.40.1 … v5.39.1 (2026-12-14)
 
