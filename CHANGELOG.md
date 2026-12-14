@@ -2,11 +2,12 @@
 
 _Generated from release tags._
 
-## v5.40.6 … v5.40.2 (2026-12-15)
+## v5.40.7 … v5.40.2 (2026-12-15)
 
 ### Fixes
 - fix(baton): source the duo recovery ledger without forking
 - fix(baton): fence closed cycles by identity
+- fix(test): scale the reaper bound with the host's measured latency
 
 ### Other Changes
 - ci(path-router): route an internal path edits to platform_test.sh
