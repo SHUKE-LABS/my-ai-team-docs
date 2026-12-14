@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.40.0 … v5.39.1 (2026-12-14)
+## v5.40.1 … v5.39.1 (2026-12-14)
 
 ### Features
 - feat(secretary): Task Scheduler autostart and daily review on Windows
@@ -18,6 +18,9 @@ _Generated from release tags._
 
 ### Refactors
 - refactor(agents): add recency-anchored non-negotiable gates footer
+
+### Other Changes
+- test(process-cleanup-guard): assert the platform-correct later-segment pkill decision
 
 ## v5.39.0 … v5.31.1 (2026-12-13)
 
