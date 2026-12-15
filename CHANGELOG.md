@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.40.7 … v5.40.2 (2026-12-15)
+## v5.41.0 … v5.40.2 (2026-12-15)
+
+### Features
+- feat(copilot): reconcile live domain instructions
 
 ### Fixes
 - fix(baton): source the duo recovery ledger without forking
