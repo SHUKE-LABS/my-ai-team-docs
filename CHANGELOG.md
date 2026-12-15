@@ -2,10 +2,13 @@
 
 _Generated from release tags._
 
-## v5.42.3 (2026-12-16)
+## v5.42.4 … v5.42.3 (2026-12-16)
 
 ### Fixes
 - fix: use POSIX BRE in the runtime expressions BSD sed rejects
+
+### Performance
+- perf(startup): content-verified fast path for the standard profile
 
 ## v5.42.2 … v5.40.2 (2026-12-15)
 
