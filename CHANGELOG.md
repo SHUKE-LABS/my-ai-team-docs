@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.42.1 … v5.40.2 (2026-12-15)
+## v5.42.2 … v5.40.2 (2026-12-15)
 
 ### Features
 - feat(copilot): reconcile live domain instructions
@@ -13,6 +13,7 @@ _Generated from release tags._
 - fix(baton): fence closed cycles by identity
 - fix(test): scale the reaper bound with the host's measured latency
 - fix(lean): admit a live home with no domain attached
+- fix(portability): place chmod option terminators before modes
 
 ### Other Changes
 - ci(path-router): route an internal path edits to platform_test.sh
