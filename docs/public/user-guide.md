@@ -2069,8 +2069,8 @@ captured ticket for completeness, scope, and size. Capture only — live never
 implements the ticket it files.
 
 Use `live --domain <name> claude`, `live --domain <name> codex`,
-`live --domain <name> commandcode`, or `live --domain <name> agy` to attach a
-configured domain toolbox home
+`live --domain <name> commandcode`, `live --domain <name> agy`, or
+`live --domain <name> copilot` to attach a configured domain toolbox home
 (its own instructions, skills, and runbooks) while keeping the current
 repository as the primary workspace. The attachment is writable and does not
 require an extra consent gate. Claude discovers the domain home instructions
@@ -2078,9 +2078,13 @@ natively. Codex and commandcode receive `--add-dir` for access, and mat folds
 the domain root's non-empty `AGENTS.override.md`, otherwise `AGENTS.md`
 (Codex), or `.commandcode/AGENTS.md` (commandcode) into one managed block in
 the role instructions, because neither auto-loads the domain file from
-`--add-dir`. agy receives `--add-dir`, loads the domain's `AGENTS.md` and
-`GEMINI.md` natively, and records the domain as a trusted workspace in the role's
-own agy settings, so no trust prompt appears.
+`--add-dir`. Copilot receives `--add-dir` for access, which also loads the
+domain home's `.github/skills` and `.github/agents` as trusted configuration,
+and mat folds the domain root's non-empty `AGENTS.override.md`, otherwise
+`AGENTS.md`, into one managed block in the role instructions, because Copilot
+does not auto-load that file from `--add-dir`. agy receives `--add-dir`, loads
+the domain's `AGENTS.md` and `GEMINI.md` natively, and records the domain as a
+trusted workspace in the role's own agy settings, so no trust prompt appears.
 
 ### The `--lean` startup profile
 
