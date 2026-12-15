@@ -1787,7 +1787,10 @@ repository it works in and refuses to start without one. The account is the one
 your owner map names for that owner; failing that, the active logged-in
 account, and then the remaining logged-in accounts in turn. An account whose
 credential is unavailable is skipped, so a stale map or a revoked account falls
-through to the next one.
+through to the next one. When several logged-in accounts can reach the
+repository, one that can also write to it is preferred, so the session does not
+run as a read-only identity; when none of them can write, the first readable
+account is used.
 
 The command refuses before it writes anything when the target directory is not
 empty, when `--origin` is missing or is not a GitHub `owner/name`, or when
