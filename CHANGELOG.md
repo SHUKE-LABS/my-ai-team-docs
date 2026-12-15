@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.42.3 (2026-12-16)
+
+### Fixes
+- fix: use POSIX BRE in the runtime expressions BSD sed rejects
+
 ## v5.42.2 … v5.40.2 (2026-12-15)
 
 ### Features
