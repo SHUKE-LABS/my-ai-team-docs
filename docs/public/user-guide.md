@@ -576,10 +576,13 @@ The equivalent compact registry entry is
 `agy:agy:-:.gemini/GEMINI.md:agy:-:strong`.
 
 There is no `auth_var`: run `agy` once in your own shell to sign in and finish
-its onboarding. agy keeps the login in the OS keyring, and role panes reuse it.
-mat stages no token for agy and does not copy or link its Google account file
-into role homes; each role runs with `$HOME` set to its own role home, so its
-`.gemini` state and conversations stay separate from yours and from other roles.
+its onboarding. agy keeps the login in the OS keyring, and role panes and
+headless turns reuse it (on macOS, mat links your Keychains directory and
+carries the non-credential session marker into each role home so the OS
+keychain lookup still finds your sign-in). mat stages no token for agy and
+does not copy or link its Google account file into role homes; each role runs
+with `$HOME` set to its own role home, so its `.gemini` state and conversations
+stay separate from yours and from other roles.
 agy refuses a keyring login when it sees an SSH session, so mat starts agy
 panes, headless turns, and the `mat quota` query without `SSH_CONNECTION`,
 `SSH_CLIENT`, and `SSH_TTY`, letting it reuse the keyring login when you run mat
