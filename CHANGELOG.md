@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.42.5 … v5.42.3 (2026-12-16)
+## v5.42.6 … v5.42.3 (2026-12-16)
 
 ### Fixes
 - fix: use POSIX BRE in the runtime expressions BSD sed rejects
@@ -10,6 +10,7 @@ _Generated from release tags._
 
 ### Performance
 - perf(startup): content-verified fast path for the standard profile
+- perf(startup): remove the --lean startup profile
 
 ## v5.42.2 … v5.40.2 (2026-12-15)
 
