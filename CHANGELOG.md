@@ -2,11 +2,12 @@
 
 _Generated from release tags._
 
-## v5.42.6 … v5.42.3 (2026-12-16)
+## v5.42.7 … v5.42.3 (2026-12-16)
 
 ### Fixes
 - fix: use POSIX BRE in the runtime expressions BSD sed rejects
 - fix(github-auth): prefer an account that can write the repository
+- fix(statusline): omit redundant effort segment for agy payloads
 
 ### Performance
 - perf(startup): content-verified fast path for the standard profile
