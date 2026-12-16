@@ -1933,9 +1933,14 @@ the reclaimed lock and latest heartbeat. A comment delivery failure does not
 undo the recovery. A live session also receives a diagnostic after repeated
 heartbeat failures, while its claim remains in place for retry.
 
-For a one-shot explore with a faster startup, use `--lean`; see [The `--lean`
-startup profile](#the---lean-startup-profile) for the contract and the
-prerequisite run.
+The former lean startup profile was removed: the standard startup is now at
+least as fast, and an `explore` or `live` launch that still passes its flag is
+refused with a one-line reason. Use `--no-worktree` to run Explore in the shared
+checkout.
+
+To archive a handover document without starting a fresh agent, use
+`context-renewal --archive-only <doc>`: it validates the archived document and
+stops there — no respawn, on any session shape.
 
 Auto-refine runs under the baton driver too, and it is the one single-agent mode
 that does: instead of a resident child in a pane, each ticket is refined over a
@@ -2089,132 +2094,6 @@ does not auto-load that file from `--add-dir`. agy receives `--add-dir`, loads
 the domain's `AGENTS.md` and `GEMINI.md` natively, and records the domain as a
 trusted workspace in the role's own agy settings, so no trust prompt appears.
 
-### The `--lean` startup profile
-
-`explore` and `live` accept a `--lean` flag. Ordinary single-agent launches
-configured for baton collapse to the effective local path before lean
-admission; lean trades the per-launch snapshot isolation and provisioning work
-for faster startup, on the precondition that you have already prepared the
-agent home with one normal launch (so the home, prompt, settings, and project
-trust are already in place).
-
-The prerequisite is **per mode**, and every refusal prints the exact command:
-
-| lean launch | prerequisite (run once in this directory) |
-| --- | --- |
-| `mat explore --lean [backend]` | `mat explore --no-worktree [backend]` |
-| `mat live --lean [backend]` | `mat live [backend]` |
-| `mat live --domain <name> --lean [backend]` | `mat live --domain <name> [backend]` |
-
-A plain `mat explore` is not sufficient: it runs inside its own detached
-snapshot and grants trust to that snapshot, not to the checkout a lean launch
-shares. `mat explore --no-worktree` prepares the checkout you actually run in,
-and works for every backend.
-
-Lean always runs Explore in the shared checkout, so an explicit
-`mat explore --worktree --lean` combination is rejected before launch. Remove
-`--worktree` or use a normal, non-lean Explore launch; `--no-worktree` is
-accepted with lean but is redundant.
-
-```bash
-mat explore --no-worktree claude   # once, to prepare the home
-mat explore --lean claude          # thereafter
-
-mat live claude                    # once, to prepare the home
-mat live --lean claude             # thereafter
-
-mat live --domain platform codex   # once, to prepare the domain-aware home
-mat live --domain platform --lean codex # thereafter
-
-mat live --domain platform agy     # once, to prepare the domain-aware home
-mat live --domain platform --lean agy   # thereafter
-```
-
-Lean shares the worktree across runs and reuses the existing home verbatim
-without rewriting it, with one exception: if the base render context
-(directory, driver, host, or another render input) differs from the identity
-preserved in the render-cache sidecar, lean re-renders just the constitution
-so the home is admitted against an artifact that matches this launch. Live
-domain path, source, or content drift is a proof mismatch, not a render
-context change, so lean refuses before rewriting the constitution, sidecar,
-or provisioning records. A damaged prompt or render-cache sidecar also
-refuses before any re-render.
-
-After the first lean launch validates the home, later launches with nothing
-changed are admitted by a fast warm-path check instead of repeating the full
-validation; any change to the home's managed files, its provisioning
-records, or the launch context falls back to the full validation first, so
-the fail-closed behavior is the same on both paths. The warm check compares
-file metadata rather than file contents, so an edit that deliberately forges
-a file's size and modification time — or an in-place edit to the install
-tree without a version bump — goes unnoticed until the next full validation
-runs. Anyone with write access to the home could simply edit the cached
-admission record instead, so this adds no new exposure.
-
-A lean session runs without a separate supervisor process: the launcher
-itself owns the session listing (`mat agents` still shows it), the backend
-child, and the cleanup on exit. Role routing, credential handling,
-restricted-role guards, and event logging are identical to the normal
-profile.
-
-Lean refuses up front with a one-line reason when:
-
-- the mode is not `explore` or `live` (e.g. `mat team --lean`),
-  saying `--lean is supported only for \`explore\` and \`live\` (got \`team\`)`;
-- the effective driver is not `local` after mode resolution (ordinary
-  baton-configured explore/live launches have already collapsed to local),
-  saying `--lean requires the local driver (resolved driver is \`tmux\`); run
-  \`mat explore --no-worktree claude\` without --lean`;
-- the backend kind does not deliver an initial prompt to its native CLI,
-  because lean's contract reaches the agent only through that path,
-  saying `backend \`X\` (kind \`Y\`) does not deliver an initial prompt to
-  its native CLI, and the lean contract reaches the agent only that way;
-  run ... without --lean`.
-
-A lean launch then validates the home (the warm-path check, or the full
-validation whenever anything changed) and refuses with the same one-line
-shape whenever the home is missing, stale, or held by another live
-generation, so a lean launch is fail-closed: a refusal leaves the home and
-the operator's session untouched. A correctly provisioned home is admitted
-regardless of which driver prepared it or how the install path is spelled;
-a launch from a different directory re-renders the constitution for that
-directory rather than refusing, while genuinely damaged managed files
-(deleted or edited credentials, skills, rendered prompt, settings, or
-onboarding state) always refuse with a message naming the stage.
-
-Three more refusals protect concurrent sessions and your shared config:
-
-- **A normal launch refuses while a lean session is running on the same
-  agent home**, saying `agent home <home> is held by a live lean session
-  (pid <pid>); provisioning it now would rewrite state that session is
-  already running on. Exit that session, then relaunch` — a normal launch
-  rewrites the prompt, settings, and trust a running lean session depends
-  on. Two normal launches keep their existing last-writer-wins behavior.
-- **A lean launch refuses any home another live session already holds**,
-  saying `agent home <home> is busy — held by a live <profile>-profile
-  session (pid <pid>). Lean reuses a home rather than provisioning its own,
-  so it cannot share one; exit that session, then relaunch`. Once the other
-  session has exited, the stale lease is pruned on contact and the launch
-  proceeds.
-- **Lean never rewrites the shared super-global `~/.claude/CLAUDE.md`.**
-  The normal profile resets a symlinked or non-empty copy of that file on
-  every launch (keeping a timestamped backup); lean's only write into the
-  home is the constitution re-render above, and it touches nothing outside
-  its own lease and that artifact. If the file would be injected into the agent's
-  constitution, the lean launch refuses and tells you to run the
-  prerequisite once — which resets and backs the file up — then relaunch
-  with `--lean`. `/handover` and `/wrapup` archive the
-session as usual; `/wrapup --continue` and a bare `context_renewal` are
-refused under lean, because a respawn would re-enter the launcher with
-the same reuse-only contract and no fresh proof of the operator's intent.
-The explicit `context-renewal --archive-only <doc>` form stays available:
-it validates the archived document and stops there — no respawn, on any
-session shape.
-
-A lean run does not expose credentials or other secret environment values
-to the agent; the initial prompt is generated locally and contains only
-the checkout path the operator themselves named on the command line.
-
 ### A live conversation without a terminal
 
 `mat live --headless [backend]` starts an operator-driven live conversation with
@@ -2235,7 +2114,7 @@ snapshot, no worktree, nothing to clean up afterwards.
 
 End the session with `mat baton stop <session>` or `mat baton teardown
 <session>`. `wake`, `pause`, `resume`, and `restart` are refused for a headless
-live session, and `--headless` cannot be combined with `--domain` or `--lean`.
+live session, and `--headless` cannot be combined with `--domain`.
 
 ### An ad hoc conversation without a terminal
 
