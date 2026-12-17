@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.42.13 (2026-12-18)
+## v5.42.14 … v5.42.13 (2026-12-18)
 
 ### Fixes
 - fix(agy): hold a bounded provider wait for a quota-parked agy pane
+- fix(backends): route each selector-backed backend to its own gateway origin
 
 ## v5.42.12 … v5.42.10 (2026-12-17)
 
