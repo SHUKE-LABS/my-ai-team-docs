@@ -665,7 +665,11 @@ is back to `? for shortcuts`. `send-relay <role> /clear` runs agy's own
 `/clear`, leaving an empty conversation; the text never reaches the model. A
 skill command such as `$wrapup` is sent as `/wrapup`. A pane left on agy's
 sign-in, onboarding, or workspace-trust screen is reported as blocked on a
-prompt, never as idle. The local pane driver is not adapted to agy; use the tmux driver for
+prompt, never as idle. A pane stopped on agy's `Third-party quota reached`
+message is a quota wait: idle recovery does not nudge or restart it, sends it
+one nudge after the reset time agy reports, and notifies you once if no reset
+time is known after six hours. mat never switches the model or touches your
+credentials. The local pane driver is not adapted to agy; use the tmux driver for
 interactive agy panes.
 
 ### leg workers
