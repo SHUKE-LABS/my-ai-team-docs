@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.42.10 (2026-12-17)
+
+### Fixes
+- fix(test): read the launch dump without an early-exit pipe
+
 ## v5.42.9 … v5.42.3 (2026-12-16)
 
 ### Fixes
