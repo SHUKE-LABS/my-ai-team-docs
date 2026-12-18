@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.43.1 … v5.43.0 (2026-12-19)
+## v5.43.2 … v5.43.0 (2026-12-19)
 
 ### Features
 - feat(license-gate): answer legacy LemonSqueezy keys from an exported table
 
 ### Fixes
 - fix(merge-gate): let a GitHub App installation pass the cross-repository merge check
+- fix(license-gate): build the legacy table from LS attributes.identifier
 
 ## v5.42.18 … v5.42.13 (2026-12-18)
 
