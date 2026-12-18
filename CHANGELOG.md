@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.43.0 (2026-12-19)
+
+### Features
+- feat(license-gate): answer legacy LemonSqueezy keys from an exported table
+
 ## v5.42.18 … v5.42.13 (2026-12-18)
 
 ### Fixes
