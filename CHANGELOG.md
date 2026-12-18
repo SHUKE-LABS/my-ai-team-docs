@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.42.17 … v5.42.13 (2026-12-18)
+## v5.42.18 … v5.42.13 (2026-12-18)
 
 ### Fixes
 - fix(agy): hold a bounded provider wait for a quota-parked agy pane
@@ -10,6 +10,7 @@ _Generated from release tags._
 - fix(statusline): key gateway quota cache by origin as well as selector
 - fix(guard): protect every operator credential file through one inventory
 - fix(guard): fold MSYS and drive-letter spellings of credential-file paths
+- fix(backends): remove per-backend gateway_origin; selectors use MAT_ANTHROPIC_GATEWAY only
 
 ## v5.42.12 … v5.42.10 (2026-12-17)
 

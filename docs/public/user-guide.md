@@ -180,7 +180,6 @@ backend object:
 | `kind` | Required. Backend family: `claude`, `codex`, `copilot`, `pi`, `opencode`, `freebuff`, `grok`, `commandcode`, `agy`, or `leg`. The family decides which modes a backend can run — see [the notes below](#opencode-workers) and each family's subsection. |
 | `base_url_var` | Optional. Name of the environment variable whose value becomes the backend's API endpoint. Omit it for the default endpoint or a native login flow. |
 | `base_url` | Optional literal endpoint for an explicit Codex or pi provider, or a Grok BYOK backend. Use `base_url` or `base_url_var`, not both. |
-| `gateway_origin` | Optional. This backend's own gateway origin, an `http://` or `https://` URL without `user:pass@`. Overrides `MAT_ANTHROPIC_GATEWAY` for this backend only (see [Per-backend gateway origin](#per-backend-gateway-origin)). |
 | `tier` | Optional. `strong` or `weak`. A `weak` backend is refused for `explore` and `audit` (those roles produce the tickets everyone else works from) but stays usable as a Developer under a strong reviewer. Defaults to `strong`. |
 | `default_model` | Optional. Model applied at launch, passed through verbatim. Omit it to launch with the backend's default. A `leg` backend needs a full model id (see [leg workers](#leg-workers)). |
 | `default_effort` | Optional. Reasoning-effort level applied at launch. Omit it or set it to an empty string and effort falls back to `high`. Claude changes it in-session with `/effort`; leg applies it through `LEG_THINKING`. |
@@ -212,22 +211,22 @@ official-auth-only, direct custom) or keeps the native `auth.json` /
 `config.toml` credentials (legacy native).
 
 - **Gateway-selected.** A non-empty `gateway_selector` field routes the
-  entry through the backend's `gateway_origin`, or else the shared gateway
-  origin `MAT_ANTHROPIC_GATEWAY` — an
+  entry through the shared gateway origin `MAT_ANTHROPIC_GATEWAY` — an
   operator running one gateway for several protocols exports the origin once. The
   selected value becomes the role's `base_url` with only one trailing `/`
   stripped and, when enabled, the [worker namespace](#per-worker-gateway-url)
   inserted: the
   gateway owns URL handling and joins Codex's `/responses` request path onto
   its pool member's base URL, so any origin shape the gateway accepts works,
-  path prefixes included. Only when neither is set does the launch fail,
-  with a diagnostic naming both. The role is provisioned with a fixed mat-owned provider
+  path prefixes included. Only when the
+  variable is unset or empty does the launch fail, with a diagnostic naming
+  it. The role is provisioned with a fixed mat-owned provider
   identity `mat-codex-gateway` and the selector value carried as
   `MAT_CODEX_API_KEY`. The declared `auth_var`, `base_url`, `base_url_var`,
   `model_provider`, `wire_api`, and `model_catalog_json` are deliberately
   ignored on this route — set them only as comments documenting the
   upstream subscription. `MAT_GATEWAY_QUOTA_URL` is scrubbed on every Codex
-  route; the gateway route re-establishes it from the same origin so
+  route; the gateway route re-establishes it from the shared origin so
   the statusline queries the right pool's quota.
   Team/duo launches also scrub any inherited `OPENAI_API_KEY`,
   `OPENAI_BASE_URL`, and `CODEX_ACCESS_TOKEN` from the pane environment at
@@ -331,8 +330,7 @@ pi backends have three credential modes:
   companion gateway (see [Light Anthropic gateway](#light-anthropic-gateway))
   with no vendor key on the worker. The selector is the only credential: mat
   exports it as `MAT_PI_API_KEY` and writes a role-local `models.json`
-  provider block whose `baseUrl` is the backend's `gateway_origin` (else
-  `MAT_ANTHROPIC_GATEWAY`), with the
+  provider block whose `baseUrl` is `MAT_ANTHROPIC_GATEWAY`, with the
   [worker namespace](#per-worker-gateway-url) inserted when enabled. `auth_var`, `base_url`,
   `base_url_var`, and `model_provider` are ignored. `wire_api` is optional and
   defaults to `anthropic` on this route. `default_model` is required. The
@@ -877,24 +875,36 @@ appends `/v1/messages` itself).
 - A backend with a `base_url_var` and no `gateway_selector` ignores the gateway
   and uses its vendor endpoint directly.
 - A backend with `auth_var: null` is selector-only: valid on the gateway path,
-  and it fails fast at launch when no gateway is set. With
-  `MAT_ANTHROPIC_GATEWAY` or its own `gateway_origin` set it loads without a
-  warning; with neither, loading `backends.json` warns that the backend
-  requires a gateway — set one, or give the backend a
+  and it fails fast at launch when the gateway is unset. With
+  `MAT_ANTHROPIC_GATEWAY` set it loads without a warning; with it unset or
+  empty, loading `backends.json` warns that the backend requires
+  `MAT_ANTHROPIC_GATEWAY` — set the gateway, or give the backend a
   `claude setup-token` token as its `auth_var`.
 
 With the gateway unset, every backend behaves exactly as it does without this
 feature.
 
-`MAT_ANTHROPIC_GATEWAY` is the shared gateway origin for Claude, Copilot,
-Codex, and pi backends (see the Codex backends and pi workers sections above);
-a backend's `gateway_origin` overrides it for that backend.
+`MAT_ANTHROPIC_GATEWAY` is the single gateway origin for Claude, Copilot,
+Codex, and pi backends (see the Codex backends and pi workers sections above).
 The value carries a gateway origin, not a
 wire path — each client appends its own protocol path (`/v1/messages` for
 Claude Code, `/responses` for Codex, the path of its `wire_api` protocol for
 pi) and the gateway joins that inbound path onto the selected pool
 member's base URL, so one gateway origin serves every protocol at once.
 The retired `MAT_CODEX_GATEWAY` and `MAT_PI_GATEWAY` names are no longer read.
+A backend that needs a different endpoint is not a gateway-selector backend:
+give it a `base_url_var` naming that endpoint and an `auth_var` holding its
+token. A per-backend gateway origin is no longer supported; an entry that still
+sets one is skipped with a warning that names the backend.
+
+Before a baton duo role takes its first turn, mat asks `MAT_ANTHROPIC_GATEWAY`
+whether it serves the role's selector. When the gateway answers that it has no
+such pool — or a gateway-routed backend runs with `MAT_ANTHROPIC_GATEWAY`
+unset — the duo stops before any turn runs, the pending message stays queued,
+and the error names the role, the selector, the gateway, and the pool it
+needs. Point `MAT_ANTHROPIC_GATEWAY` at a gateway with that pool, or add the
+pool, then start the duo again. A gateway that does not answer the check, or
+answers it in an unrecognized way, does not block the role.
 
 A `claude setup-token` credential cannot read usage directly: its OAuth token
 carries inference scope only, and Anthropic's usage API requires `user:profile`.
@@ -919,57 +929,6 @@ so a Copilot pane on the gateway path fails fast at launch when
 edge. Relax the gateway edge to also accept Bearer selectors, or route the
 Copilot backend outside that gateway. A pi gateway backend has the same limit
 and fails fast the same way.
-
-#### Per-backend gateway origin
-
-A gateway knows only the selectors its own pools define. When roles need
-different gateways — say, a Developer on a local gateway with a BYOK pool and
-a Reviewer on a shared gateway with a Codex pool — give each backend its own
-`gateway_origin`; backends without one keep using `MAT_ANTHROPIC_GATEWAY`:
-
-```json
-{
-  "backends": [
-    {
-      "nickname": "byok-dev",
-      "config_dir": "byok-dev",
-      "auth_var": null,
-      "prompt_file": "CLAUDE.md",
-      "kind": "claude",
-      "gateway_origin": "http://127.0.0.1:9949"
-    },
-    {
-      "nickname": "codex-review",
-      "config_dir": "codex-review",
-      "prompt_file": "AGENTS.md",
-      "kind": "codex",
-      "gateway_selector": "codex"
-    }
-  ]
-}
-```
-
-```text
-export MAT_ANTHROPIC_GATEWAY=http://gateway.local:8080
-```
-
-Here `byok-dev` sends selector `byok-dev` to the local gateway, and
-`codex-review` sends selector `codex` to the shared one. The launch, the
-statusline quota URL, and `mat quota` all follow the backend's origin. The
-value must be an `http://` or `https://` URL without whitespace or
-`user:pass@`; anything else skips the entry with a warning. A Basic edge
-credential (`MAT_ANTHROPIC_GATEWAY_BASIC_AUTH`) applies to every gateway
-origin.
-
-Before a baton duo role takes its first turn, mat asks the role's gateway
-whether it serves the role's selector. When the gateway answers that it has no
-such pool — or a gateway-routed backend has no origin at all — the duo stops
-before any turn runs, the pending message stays queued, and the error names
-the role, the selector, the gateway, and the pool it needs. Point the
-backend's `gateway_origin` (or `MAT_ANTHROPIC_GATEWAY`) at a gateway with that
-pool, or add the pool, then start the duo again. A gateway that does not
-answer the check, or answers it in an unrecognized way, does not block the
-role.
 
 #### Per-worker gateway URL
 

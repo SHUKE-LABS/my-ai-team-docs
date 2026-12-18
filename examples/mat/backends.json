@@ -27,14 +27,6 @@
       "gateway_selector": "auto"
     },
     {
-      "_comment": "Example: selector-only backend on its own gateway. gateway_origin overrides MAT_ANTHROPIC_GATEWAY for this backend only, so it can use a local gateway with a BYOK pool named 'byok-dev' while other backends keep the shared gateway. Must be an http:// or https:// URL without user:pass@.",
-      "nickname": "byok-dev",
-      "config_dir": "byok-dev",
-      "prompt_file": "CLAUDE.md",
-      "kind": "claude",
-      "gateway_origin": "http://127.0.0.1:9949"
-    },
-    {
       "nickname": "ccz",
       "config_dir": "claudez",
       "auth_var": "Z_AI_API_KEY",
