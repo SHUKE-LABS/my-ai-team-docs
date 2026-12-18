@@ -67,13 +67,18 @@ and refund details.
 
 ## How does licensing work?
 
-Licensing uses one honor-system **license key** — a LemonSqueezy or Polar key,
-depending on when you bought. It is not DRM or GitHub org membership. It
-unlocks **upgrades** but does not gate an already-installed copy:
+Licensing uses one honor-system **license key** — a Polar key for current
+purchases, a legacy LemonSqueezy key for the ones bought before the store
+moved. It is not DRM or GitHub org membership. It unlocks **upgrades** but does
+not gate an already-installed copy:
 
-- `mat activate <LICENSE_KEY>` — activates the key on this machine and records it
-  locally. Activating on more machines than the license's activation limit is
-  rejected.
+- `mat activate <LICENSE_KEY>` — activates a **Polar** key on this machine and
+  records it locally. Activating on more machines than the license's
+  activation limit is rejected.
+- A **legacy LemonSqueezy key** cannot be activated any more — new legacy
+  activations have stopped. A machine that already holds one keeps upgrading
+  normally; to use a legacy key on a new machine, email
+  support@shukelabs.com and we will activate it for you.
 - `mat license deactivate` — releases this machine's activation slot for
   migration to another machine.
 
