@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.45.0 … v5.43.0 (2026-12-19)
+## v5.45.1 … v5.43.0 (2026-12-19)
 
 ### Features
 - feat(license-gate): answer legacy LemonSqueezy keys from an exported table
@@ -13,6 +13,7 @@ _Generated from release tags._
 - fix(merge-gate): let a GitHub App installation pass the cross-repository merge check
 - fix(license-gate): build the legacy table from LS attributes.identifier
 - fix(merge-flow): run the viewerPermission check only for cross-repository PRs
+- fix(issues): guard the lifecycle end state of every ready/refining removal
 
 ## v5.42.18 … v5.42.13 (2026-12-18)
 
