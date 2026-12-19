@@ -2,12 +2,13 @@
 
 _Generated from release tags._
 
-## v5.45.2 … v5.43.0 (2026-12-19)
+## v5.46.0 … v5.43.0 (2026-12-19)
 
 ### Features
 - feat(license-gate): answer legacy LemonSqueezy keys from an exported table
 - feat(baton): shared once_issue state contract, status field, and next-work confinement
 - feat(baton): one-shot --once --issue for duo and team with post-turn teardown
+- feat(adhoc): one-shot headless adhoc session for a single issue
 
 ### Fixes
 - fix(merge-gate): let a GitHub App installation pass the cross-repository merge check

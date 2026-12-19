@@ -2179,6 +2179,24 @@ The flag belongs to `mat adhoc` alone: `mat team --headless` and `mat duo
 --headless` are refused. A plain `mat adhoc` is unchanged — it still opens the
 ordinary single interactive session.
 
+### A one-shot ad hoc session
+
+On the Baton driver, `mat adhoc --headless --once --issue <N>` runs the ad hoc
+session for a single issue and then shuts it down:
+
+```bash
+mat adhoc --headless --once --issue 42
+```
+
+The session works only issue `#42` and never picks up another ticket. It
+refuses to start if a session for the same repo and backend is already
+running. After the turn that merges, parks, or gives up on the issue, it tears
+itself down — the session's worktree, mailbox, and temporary files go with it.
+
+The two flags need each other and need `--headless`: `--once` without
+`--issue`, `--issue` without a number, and a launch without `--headless` are
+all refused before anything is created.
+
 ### Running a mode in the foreground
 
 To run `explore`, `live`, or `audit` as a foreground process in the current
