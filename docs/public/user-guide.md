@@ -2086,6 +2086,11 @@ session's backend from then on; a later `live` from the same worktree
 reattaches to it. When no equivalent backend is free, `live` refuses as before
 and suggests registering one.
 
+Each restart of the live agent picks up the environment of the tmux session you
+attach from, so re-attaching from another machine — over remote desktop instead
+of SSH, say — gives the agent that machine's display and connection settings
+rather than the ones left over from the first login.
+
 Unlike the delivery modes it has no issue queue, no reviewer, and no relay — it
 is you and one agent working directly.
 
