@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.48.0 (2026-12-20)
+
+### Features
+- feat(adhoc): framework-enforced circuit breaker for adhoc cycles
+
 ## v5.47.5 … v5.43.0 (2026-12-19)
 
 ### Features
