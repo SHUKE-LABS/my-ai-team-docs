@@ -2465,12 +2465,15 @@ Nothing is delivered for a refused message.
 Agents notify you with `notify-user`:
 
 ```bash
-notify-user [--action|-a] [--file <path>] [--message <text>] [--message-file <path>] [--] "message"
+notify-user [--action|-a] [--file <path>]... [--message <text>] [--message-file <path>] [--] "message"
 ```
 
-The message body is normally positional (`notify-user "msg"`). `--action` / `-a`
-marks a message that needs *you* to act. Every other `--*` token is rejected with
-a usage error rather than being sent as text.
+The message body is normally positional (`notify-user "msg"`). Options may come
+before or after it; everything after `--` is message text, so
+`notify-user -- "see --file x"` sends that text with no attachment. The body is
+one argument: a second word is refused, so quote the whole message. `--action` /
+`-a` marks a message that needs *you* to act. Every other `--*` token is
+rejected with a usage error rather than being sent as text.
 
 A body containing `$`, backticks, or other shell-active characters is safer in a
 file: `--message-file <path>` reads the message verbatim from `<path>`, so a
@@ -2483,9 +2486,10 @@ the file with a quoted heredoc (`<<'EOF'`) and send in a second command.
 `--file <path>` also sends a local file, such as a review build or a log, so you
 can open it on your phone. The message goes out first; the file follows as a
 Telegram document in reply to it. The file must be a regular, readable file of
-at most 50 MB (the Telegram bot upload limit), and `--file` may be given once.
-Any other file is refused before anything is sent. If the message is delivered
-but the file upload fails, `notify-user` exits 1 and says so. A headless explore
+at most 50 MB (the Telegram bot upload limit). Repeat `--file` to send several
+files; each follows the message in the order given. If any file fails these
+checks, nothing is sent. If the message is delivered but an upload fails,
+`notify-user` exits 1 and names each file that did not arrive. A headless explore
 turn that replies through the operator outbox cannot attach files and refuses
 `--file`.
 
