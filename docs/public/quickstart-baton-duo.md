@@ -136,6 +136,38 @@ The launch boots the Dev with a bootstrap kick; its first turn runs
 `mat next-work` and claims the top ready issue on its own — no manual wake
 needed for the first task.
 
+### One-off sessions
+
+By default a duo is persistent: after each work cycle it takes the next ready
+issue. A one-off duo runs one work cycle and then ends itself:
+
+```bash
+mat duo --oneoff <dev-nick> <reviewer-nick>
+```
+
+`--persistent` forces the default. Without either flag, `git config
+mat.baton.oneoff true|false` decides: the repository's own setting first, then
+your global one; unset means persistent. The two flags are mutually exclusive,
+and a setting that is not a boolean refuses the launch before anything starts.
+
+The choice is recorded in the session's durable recovery record at launch, so
+later config changes and host restarts do not alter a running session.
+
+The cycle ends when the work merges or is parked. From then on the session
+claims no further issue. After the role's turn, the session tears itself down,
+but only when all of these hold:
+
+- no open issue still carries the session's delivery label;
+- its worktree is clean and back on its placeholder branch;
+- its durable queue holds no queued, claimed, or unproved work.
+
+Otherwise it keeps everything, logs the reason (`mat baton logs <session>`),
+and still takes no new task. Fix the reason, then run
+`mat baton teardown <session> --oneoff-complete`; it exits 3 while the session
+is still kept. After a host restart, an unfinished cycle recovers as usual. A
+finished cycle is never restarted: recovery runs the same checks and tears the
+session down, or reports why it kept it.
+
 ### Durable session metadata
 
 The session keeps a small durable recovery record outside its temporary session
