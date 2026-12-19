@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.47.4 … v5.43.0 (2026-12-19)
+## v5.47.5 … v5.43.0 (2026-12-19)
 
 ### Features
 - feat(license-gate): answer legacy LemonSqueezy keys from an exported table
@@ -23,6 +23,9 @@ _Generated from release tags._
 
 ### Docs
 - docs(baton): correct stale --once/--issue scope comment
+
+### Other Changes
+- test(poll): give the dead-PID ghost fixture Windows death evidence
 
 ## v5.42.18 … v5.42.13 (2026-12-18)
 
