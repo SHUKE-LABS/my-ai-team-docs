@@ -1911,6 +1911,23 @@ Like `team`, `duo` runs issue-backed delivery in the current repo and keeps a
 stable worktree per backend combination. See the [baton & duo
 quickstart](quickstart-baton-duo.md) for a headless, tmux-free way to run it.
 
+### One-shot team and duo sessions
+
+On the Baton driver, `--once --issue <N>` runs a session for a single issue and
+then shuts it down:
+
+```bash
+duo --once --issue 42 claude codex
+team --once --issue 42
+```
+
+The session works only issue `#42` and never picks up another ticket. It
+refuses to start if a session for the same repo and backends is already
+running. After the turn that merges, parks, or gives up on the issue, it tears
+itself down. `mat baton status` shows an idle one-shot session as `standby`. If
+the teardown cannot finish, `mat baton logs <session>` says so and names the
+`mat baton teardown <session>` command to finish it.
+
 ### Adhoc mode
 
 `adhoc` is the single-agent delivery path: one agent claims a ticket, plans,
