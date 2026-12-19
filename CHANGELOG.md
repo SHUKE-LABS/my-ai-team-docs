@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.47.1 … v5.43.0 (2026-12-19)
+## v5.47.2 … v5.43.0 (2026-12-19)
 
 ### Features
 - feat(license-gate): answer legacy LemonSqueezy keys from an exported table
@@ -18,6 +18,9 @@ _Generated from release tags._
 - fix(issues): guard the lifecycle end state of every ready/refining removal
 - fix(merge-release): settle a non-closing issue in the no-PR completion
 - fix(notify-user): honour options after the message body
+
+### Docs
+- docs(baton): correct stale --once/--issue scope comment
 
 ## v5.42.18 … v5.42.13 (2026-12-18)
 
