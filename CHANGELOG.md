@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.49.0 … v5.48.0 (2026-12-20)
+## v5.49.1 … v5.48.0 (2026-12-20)
 
 ### Features
 - feat(adhoc): framework-enforced circuit breaker for adhoc cycles
@@ -12,6 +12,7 @@ _Generated from release tags._
 - fix(merge-release): close a met non-closing issue on `Remaining: none` in a no-PR completion
 - fix(relay-poll): carry HOME anchors to helper pollers; log a failed queue read
 - fix(duo): keep the role serve alive across refused and requeued batch members
+- fix(restart): relaunch under the operator HOME when the Reviewer is agy
 
 ## v5.47.5 … v5.43.0 (2026-12-19)
 
