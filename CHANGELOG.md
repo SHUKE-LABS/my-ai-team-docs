@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.48.1 … v5.48.0 (2026-12-20)
+## v5.48.2 … v5.48.0 (2026-12-20)
 
 ### Features
 - feat(adhoc): framework-enforced circuit breaker for adhoc cycles
 
 ### Fixes
 - fix(merge-release): close a met non-closing issue on `Remaining: none` in a no-PR completion
+- fix(relay-poll): carry HOME anchors to helper pollers; log a failed queue read
 
 ## v5.47.5 … v5.43.0 (2026-12-19)
 
