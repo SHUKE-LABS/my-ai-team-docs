@@ -2978,6 +2978,26 @@ do not count); repos over the cap are deferred and retried next tick. `dispatch`
 validates the config before starting and exits non-zero on malformed JSON, a
 missing `repo_root`, an unknown `mode`, or duplicate `repo`+`mode` pairs.
 
+A `"mode": "smart"` entry launches a one-shot worker per `ready` issue instead
+of keeping one session per repo: a `size:S` issue goes to `mat adhoc`, `size:M`
+(or no size label) to `mat team`, and `size:L` to the strong `mat duo`. Each
+entry names its backends in `profiles`; `adhoc` and `team` are optional and
+fall back to `duo`:
+
+```json
+{ "repo": "owner/repo-c", "repo_root": "/home/user/projects/repo-c", "mode": "smart",
+  "profiles": { "duo": ["opus", "sonnet"], "adhoc": ["codex"] },
+  "same_repo_concurrency": 2 }
+```
+
+Workers weigh adhoc 1, duo 2, team 3 against a host-wide `worker_budget` (a
+top-level field, default 4); `same_repo_concurrency` (default 1) caps one
+repo's workers. Smart entries do not count toward `max_active_repos`. With an
+agent-quota gateway configured (`MAT_ANTHROPIC_GATEWAY`, or a top-level
+`aqg_origin`), a large issue waits while the strong duo's pool is exhausted and
+smaller issues keep flowing. `dispatch-repo --mode smart` does the same for one
+repo, with `--backend-adhoc`, `--worker-budget`, and `--same-repo-concurrency`.
+
 For a resident service instead of a foreground loop, register it with
 `mat dispatch enable` (opt-in, never auto-enabled by the installer). Its verbs
 are `watch`, `enable`, `disable`, `start`, `stop`, `status`, and `logs`.
