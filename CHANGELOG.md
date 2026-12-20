@@ -2,11 +2,12 @@
 
 _Generated from release tags._
 
-## v5.49.1 … v5.48.0 (2026-12-20)
+## v5.50.0 … v5.48.0 (2026-12-20)
 
 ### Features
 - feat(adhoc): framework-enforced circuit breaker for adhoc cycles
 - feat(dispatch): smart scheduling mode for dispatch and dispatch-repo
+- feat(dispatch): count manual sessions in smart dispatch
 
 ### Fixes
 - fix(merge-release): close a met non-closing issue on `Remaining: none` in a no-PR completion
