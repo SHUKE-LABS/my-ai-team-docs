@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.50.2 (2026-12-21)
+
+### Fixes
+- fix(baton): restore the placeholder when a worktree sits on an orphaned branch
+
 ## v5.50.1 … v5.48.0 (2026-12-20)
 
 ### Features
