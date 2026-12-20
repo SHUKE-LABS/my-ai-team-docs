@@ -2998,6 +2998,13 @@ agent-quota gateway configured (`MAT_ANTHROPIC_GATEWAY`, or a top-level
 smaller issues keep flowing. `dispatch-repo --mode smart` does the same for one
 repo, with `--backend-adhoc`, `--worker-budget`, and `--same-repo-concurrency`.
 
+Smart mode is the recommended hands-off setup for several repositories, and you
+can still start `mat adhoc`, `mat duo`, or `mat team` by hand in a smart repo.
+The dispatcher counts each such session toward that repo's
+`same_repo_concurrency` and the `worker_budget` at its usual weight, launches
+nothing into its session name, and never stops or wakes it. If it cannot list
+the running sessions, it skips smart launches for that tick and logs why.
+
 For a resident service instead of a foreground loop, register it with
 `mat dispatch enable` (opt-in, never auto-enabled by the installer). Its verbs
 are `watch`, `enable`, `disable`, `start`, `stop`, `status`, and `logs`.
