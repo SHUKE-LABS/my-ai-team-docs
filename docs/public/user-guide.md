@@ -2283,6 +2283,11 @@ manager's view, rather than silently leaving two pollers on the same bot
 token. `start` refuses to launch an unregistered or out-of-date relay; re-run
 `./install.sh` first if it does.
 
+**Backend edits need no restart.** The relay checks `backends.json` before it
+routes each message, so a nickname you add or whose `kind` you change applies
+to the next message. If the file is empty or not valid JSON, the relay keeps
+the registry it last loaded and picks up the next valid version.
+
 **One relay per bot token.** Telegram allows only ONE active long-poller per
 token; a second relay (another host, a stray checkout, or a configured webhook)
 makes both callers get HTTP `409` and your replies arrive late, out of order,

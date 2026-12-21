@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.50.8 … v5.50.7 (2026-12-22)
+## v5.50.9 … v5.50.7 (2026-12-22)
 
 ### Fixes
 - fix(relay): deliver a nested absolute Markdown path as a file handoff
+- fix(tg-relay): reload backends.json changes before routing each update
 
 ### Performance
 - perf(baton): dedup recovery-scan probes and reuse a fresh pass
