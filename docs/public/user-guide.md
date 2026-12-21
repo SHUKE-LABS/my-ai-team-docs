@@ -1638,6 +1638,17 @@ only after the bytes are written, so it can never hand off a path without
 content behind it; the reservation form `mat scratch-file <name>` prints a path
 and creates nothing, so sending a reserved-but-unwritten path is refused.
 
+A handoff path is recognized by its shape, not by the directory that holds it.
+A `/tmp/<name>.md` path, a path under the session scratch root, and a nested
+absolute Markdown path such as `/home/me/project/tools/reach_out.md` are all
+file handoffs — the nested form needs at least one directory level below the
+root, a `.md` extension, and no spaces in the path, and it is POSIX-shaped, so
+on Windows Git Bash you still hand off through the printed scratch root. Every
+other single-token slash command (`/clear`, `/model`, `/skills`) is still typed
+into the pane as a command, and an absolute path with any other extension stays
+a command too. A nested absolute path with no readable, non-empty file behind
+it is refused before delivery, exactly like any other missing handoff.
+
 A handoff written with `mat scratch-file` inside a session is durable: it
 survives logoff, reboot and the end of the session that created it, and is
 kept for 7 days. A file written straight into a temporary directory is not —
