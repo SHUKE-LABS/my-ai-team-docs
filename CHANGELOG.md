@@ -2,12 +2,13 @@
 
 _Generated from release tags._
 
-## v5.50.4 … v5.50.2 (2026-12-21)
+## v5.50.5 … v5.50.2 (2026-12-21)
 
 ### Fixes
 - fix(baton): restore the placeholder when a worktree sits on an orphaned branch
 - fix(dispatch): print smart slot snapshot in mat dispatch status
 - fix(prompts): file reviewer side findings ready, never blocked for priority
+- fix(prompts): one operator page per blocker in a duo
 
 ## v5.50.1 … v5.48.0 (2026-12-20)
 
