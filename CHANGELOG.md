@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.50.9 … v5.50.7 (2026-12-22)
+## v5.50.10 … v5.50.7 (2026-12-22)
 
 ### Fixes
 - fix(relay): deliver a nested absolute Markdown path as a file handoff
@@ -10,6 +10,7 @@ _Generated from release tags._
 
 ### Performance
 - perf(baton): dedup recovery-scan probes and reuse a fresh pass
+- perf(baton): skip a settled ledger in a recovery pass
 
 ## v5.50.6 … v5.50.2 (2026-12-21)
 
