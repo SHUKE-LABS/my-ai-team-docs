@@ -175,11 +175,13 @@ backend object:
 | --- | --- |
 | `nickname` | Required. The CLI alias and the slot name used in commands and locks. |
 | `config_dir` | Required. Home/config directory stem under `$HOME/.<config_dir>`. Kept independent from `nickname` on purpose. |
-| `auth_var` | Optional. Name of the environment variable holding the auth token or API key. Omit it (or set `null`) when the backend uses its own login flow. A `leg` backend is token/API-key auth only; a `claude` backend needs a token unless it is a selector-only gateway backend (see [Light Anthropic gateway](#light-anthropic-gateway)). |
+| `auth_var` | Optional. Name of the environment variable holding the auth token or API key. Omit it (or set `null`) when the backend uses its own login flow. A `leg` backend needs one unless it has a `gateway_selector`; a `claude` backend needs a token unless it is a selector-only gateway backend (see [Light Anthropic gateway](#light-anthropic-gateway)). |
 | `prompt_file` | Required. Prompt filename written into that backend's home (`CLAUDE.md` for Claude, `AGENTS.md` for Codex, and so on). |
 | `kind` | Required. Backend family: `claude`, `codex`, `copilot`, `pi`, `opencode`, `freebuff`, `grok`, `commandcode`, `agy`, or `leg`. The family decides which modes a backend can run — see [the notes below](#opencode-workers) and each family's subsection. |
 | `base_url_var` | Optional. Name of the environment variable whose value becomes the backend's API endpoint. Omit it for the default endpoint or a native login flow. |
 | `base_url` | Optional literal endpoint for an explicit Codex or pi provider, or a Grok BYOK backend. Use `base_url` or `base_url_var`, not both. |
+| `gateway_selector` | Optional. The gateway pool the backend's requests go to (see [Light Anthropic gateway](#light-anthropic-gateway)). Characters `A-Z`, `a-z`, `0-9`, `_`, `-`. A `leg` backend can list several pools, separated by commas without spaces, as a failover order (see [Gateway pools](#gateway-pools)); any other kind takes one pool. |
+| `pool_profiles` | Optional, `leg` only. The model, context window, and effort of each fallback pool in a `gateway_selector` list (see [Gateway pools](#gateway-pools)). |
 | `tier` | Optional. `strong` or `weak`. A `weak` backend is refused for `explore` and `audit` (those roles produce the tickets everyone else works from) but stays usable as a Developer under a strong reviewer. Defaults to `strong`. |
 | `default_model` | Optional. Model applied at launch, passed through verbatim. Omit it to launch with the backend's default. A `leg` backend needs a full model id (see [leg workers](#leg-workers)). |
 | `default_effort` | Optional. Reasoning-effort level applied at launch. Omit it or set it to an empty string and effort falls back to `high`. Claude changes it in-session with `/effort`; leg applies it through `LEG_THINKING`. |
@@ -692,8 +694,10 @@ TUI, `leg-tui`, which `leg install` places beside `leg`. Register one with:
 The equivalent compact registry entry is
 `leg:leg:ANTHROPIC_API_KEY:AGENTS.md:leg:-:strong`.
 
-leg is token/API-key auth: `auth_var` is required, and mat refuses to start a
-turn when it is missing or its value is empty. The credential reaches leg only
+Without a `gateway_selector`, leg is token/API-key auth: `auth_var` is
+required, and mat refuses to start a turn when it is missing or its value is
+empty. A leg backend with a `gateway_selector` uses the gateway instead (see
+[Gateway pools](#gateway-pools)). The credential reaches leg only
 through its environment, never its command line. `mat doctor` checks that
 `auth_var` resolves and reports how to fix a missing or empty value without
 showing the credential. Two credential types work:
@@ -772,6 +776,61 @@ command menu, so any other single-word command such as `/compact` is refused
 with an error and nothing is typed into the pane. Each pane turn has leg's response timeout raised to 600 seconds unless
 you export `LEG_TIMEOUT_SECS` yourself. `mat setup` does not write leg
 entries; add one to `backends.json` by hand.
+
+#### Gateway pools
+
+A leg backend with a `gateway_selector` sends its requests to the gateway
+`MAT_ANTHROPIC_GATEWAY` names (see
+[Light Anthropic gateway](#light-anthropic-gateway)). The pool name is leg's
+bearer credential, so `auth_var` and `base_url_var` are not read and do not
+reach leg. The launch fails when `MAT_ANTHROPIC_GATEWAY` is unset, and when
+`MAT_ANTHROPIC_GATEWAY_BASIC_AUTH` is set: leg has no header to carry that edge
+credential.
+
+When a pool runs out of quota, leg (0.51.0 or later) can move to another one.
+List the pools in failover order, separated by commas, and give every pool
+after the first a profile:
+
+```json
+{
+  "nickname": "legpool",
+  "config_dir": "legpool",
+  "prompt_file": "AGENTS.md",
+  "kind": "leg",
+  "gateway_selector": "minimax,zai",
+  "default_model": "MiniMax-M4",
+  "context_window_size": "200k",
+  "pool_profiles": {
+    "zai": { "model": "glm-5", "context_window_size": "128k", "effort": "medium" }
+  }
+}
+```
+
+The first pool uses the entry's `default_model`, `default_effort`, and
+`context_window_size`. A pool name cannot carry the model, so each later pool
+names its own in `pool_profiles`:
+
+- `model` — required, a full model id, as for `default_model`.
+- `context_window_size` — required, an integer or a `k`/`m` shorthand.
+- `effort` — optional, one of leg's effort levels. Omit it and that pool uses
+  the first pool's level.
+
+mat passes the later pools to leg as `LEG_FALLBACK_ROUTES`, in list order, on
+every launch: panes and headless turns alike. leg moves to the next pool when
+the gateway reports the current one empty, and returns to the first once its
+cooldown has passed. leg uses the smallest window of all pools as the
+session's window. A role may change pools in the middle of a task; give a
+backend one pool when it must not.
+
+`mat quota`, the role start check, and the statusline read the first pool
+only. A single pool launches exactly as before, without `LEG_FALLBACK_ROUTES`.
+
+The launch fails with one line naming the backend and the pool when a pool is
+listed twice, a later pool has no profile, a profile lacks `model` or a
+positive `context_window_size`, a profile names a model or effort leg cannot
+use, or `pool_profiles` names a pool that is not a later one in the list. A
+comma list on a backend that is not `leg` fails the launch the same way.
+`mat doctor` reports them for the default backend.
 
 ### HOME-mapped worker paths
 
@@ -872,6 +931,8 @@ appends `/v1/messages` itself).
   selector is sent as the auth token, so a `base_url_var` on that backend is
   ignored). Point several workers at the same selector — most usefully the
   pooled `auto` selector — to let the gateway handle failover across them.
+  A `leg` backend can list several pools for leg to fail over between (see
+  [Gateway pools](#gateway-pools)).
 - A backend with a `base_url_var` and no `gateway_selector` ignores the gateway
   and uses its vendor endpoint directly.
 - A backend with `auth_var: null` is selector-only: valid on the gateway path,

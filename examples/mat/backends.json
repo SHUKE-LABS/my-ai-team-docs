@@ -164,6 +164,19 @@
       "kind": "pi"
     },
     {
+      "_comment": "Example: leg via the gateway with pool failover (leg 0.51.0+). The first pool is the bearer credential and uses default_model / context_window_size; each later pool needs a pool_profiles entry with model and context_window_size (effort optional), passed to leg as LEG_FALLBACK_ROUTES. auth_var / base_url_var are ignored on this entry; MAT_ANTHROPIC_GATEWAY must be set.",
+      "nickname": "leg-pools",
+      "config_dir": "leg-pools",
+      "gateway_selector": "minimax,zai",
+      "default_model": "MiniMax-M4",
+      "context_window_size": "200k",
+      "pool_profiles": {
+        "zai": { "model": "glm-5", "context_window_size": "128k", "effort": "medium" }
+      },
+      "prompt_file": "AGENTS.md",
+      "kind": "leg"
+    },
+    {
       "_comment": "Example: Command Code (cmd). HOME is cmd's native home variable, so per-role isolation rides the launcher's HOME rebind; credentials symlink the role-home .commandcode/auth.json to the canonical ~/.commandcode/auth.json so one `cmd login` serves every role. nested prompt_file renders the role constitution at .commandcode/AGENTS.md, where cmd's user-memory load finds it. default_model / default_effort / context_window_size are inert on this kind — cmd's argv carries no model or effort flag, and no launch path reads context_window_size. tier still gates explore/audit. Authenticate later with `cmd login`.",
       "nickname": "commandcode",
       "config_dir": "commandcode",

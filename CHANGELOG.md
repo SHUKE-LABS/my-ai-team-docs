@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.51.0 (2026-12-23)
+
+### Features
+- feat(leg): gateway_selector as an ordered pool list with per-pool profiles
+
 ## v5.50.11 … v5.50.7 (2026-12-22)
 
 ### Fixes
