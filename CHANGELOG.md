@@ -2,11 +2,14 @@
 
 _Generated from release tags._
 
-## v5.51.2 … v5.51.1 (2026-12-24)
+## v5.51.3 … v5.51.1 (2026-12-24)
 
 ### Fixes
 - fix(identity): build process identity tokens from the kernel boot UUID
 - fix(restart): wait 60 s for a live helper to adopt the restart lease
+
+### Performance
+- perf(ownership): build the backend alternation once per process
 
 ## v5.51.0 (2026-12-23)
 
