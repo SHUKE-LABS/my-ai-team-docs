@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.51.1 (2026-12-24)
+
+### Fixes
+- fix(identity): build process identity tokens from the kernel boot UUID
+
 ## v5.51.0 (2026-12-23)
 
 ### Features
