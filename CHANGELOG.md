@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.51.4 (2026-12-25)
+
+### Fixes
+- fix(tmux-send): recognize the Codex status row as a provider busy marker
+
 ## v5.51.3 … v5.51.1 (2026-12-24)
 
 ### Fixes
