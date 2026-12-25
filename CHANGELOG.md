@@ -2,12 +2,13 @@
 
 _Generated from release tags._
 
-## v5.51.6 … v5.51.4 (2026-12-25)
+## v5.51.7 … v5.51.4 (2026-12-25)
 
 ### Fixes
 - fix(tmux-send): recognize the Codex status row as a provider busy marker
 - fix(baton): judge bg-run silence against the task's milestone schedule
 - fix(merge-release): retire fallback checks the base update renamed or removed
+- fix(next-work): print the park line for a released, blocked issue's open PR
 
 ## v5.51.3 … v5.51.1 (2026-12-24)
 
