@@ -89,15 +89,17 @@ First install does **not** require activation; only an activated machine can run
 
 - **Check:** `mat upgrade --check` prints installed and offered versions and
   changes nothing.
-- **Upgrade:** `mat upgrade` installs the latest release for your stored license;
+- **Upgrade:** `mat upgrade` installs the official release for your stored license;
   an identical version is a no-op (so is the same tag plus a commit suffix, such as
   `v3.63.0-1-gabc1234`), while `mat upgrade --force` reinstalls it.
 - **List:** `mat upgrade --list` prints the versions the release store still
-  holds for your license, newest first, and installs nothing.
+  holds for your license, newest first, and installs nothing. It includes
+  [test builds](versioning.md#official-releases-and-test-builds) newer than the
+  official release.
 - **Roll back:** `mat upgrade --to <version>` installs that exact version through
-  the same verified path as a normal upgrade. A downgrade is always something you
-  ask for — plain `mat upgrade` follows the latest release and never rolls you
-  back on its own. How far back you can go is bounded by the store's retention:
+  the same verified path as a normal upgrade. Plain `mat upgrade` always goes to
+  the official release, so it will move you off a version you picked by name. How
+  far back you can go is bounded by the store's retention:
   a version that is no longer held is refused and nothing is installed. Beyond
   that, unpack the earlier release tarball and run its `./install.sh`.
 
