@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.53.0 (2026-12-26)
+
+### Features
+- feat(agents): give a second repository's PR its own issue
+
 ## v5.52.6 … v5.51.4 (2026-12-25)
 
 ### Features
