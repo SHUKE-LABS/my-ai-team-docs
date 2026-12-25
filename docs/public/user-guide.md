@@ -2038,8 +2038,10 @@ border and shows no countdown.
 It skips an issue already associated with an open PR, and also leaves the issue
 alone when that association cannot be verified; a later pass can reconsider it.
 If stale-claim recovery does reclaim a lock, it leaves an issue comment naming
-the reclaimed lock and latest heartbeat. A comment delivery failure does not
-undo the recovery. A live session also receives a diagnostic after repeated
+the reclaimed lock and latest heartbeat. A reclaimed delivery issue is `ready`
+again, so another session can pick it up, unless it is blocked, being refined,
+an umbrella tracker, or still locked by another session. A comment delivery
+failure does not undo the recovery. A live session also receives a diagnostic after repeated
 heartbeat failures, while its claim remains in place for retry.
 
 The former lean startup profile was removed: the standard startup is now at
