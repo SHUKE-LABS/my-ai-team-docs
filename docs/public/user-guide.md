@@ -1603,7 +1603,9 @@ mat backlog --repo owner/name # override repo slug
 
 Each issue lands in one bucket: `umbrella` (a tracker), `delivery` (claimed),
 `refining`, `blocked`, `ready`, `backlog`, or `other`. The `ready` section
-lists the ready queue in the order `mat next-work` claims from. A `ready` row
+lists the ready queue in the order `mat next-work` claims from. An issue
+parked with `mat issue blocked <N> --until <time>` stays in `blocked` until
+that UTC time passes, then moves to `ready`. A `ready` row
 whose pull request is merging or merged, or whose merge state cannot be read,
 stays listed but is marked `!` with a note naming the pull request or the
 unreadable state: `mat next-work` does not claim it. In `--json` output the
