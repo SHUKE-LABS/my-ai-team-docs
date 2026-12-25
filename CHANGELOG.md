@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.52.1 … v5.51.4 (2026-12-25)
+## v5.52.2 … v5.51.4 (2026-12-25)
 
 ### Features
 - feat(release): publish merges as test builds and promote one official release a day
@@ -13,6 +13,9 @@ _Generated from release tags._
 - fix(merge-release): retire fallback checks the base update renamed or removed
 - fix(next-work): print the park line for a released, blocked issue's open PR
 - fix(next-work): decline a foreign-host owner record without paging
+
+### Performance
+- perf(session-keepalive): one directory pass per sweep instead of one per live session
 
 ## v5.51.3 … v5.51.1 (2026-12-24)
 
