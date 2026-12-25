@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.51.7 … v5.51.4 (2026-12-25)
+## v5.52.0 … v5.51.4 (2026-12-25)
+
+### Features
+- feat(release): publish merges as test builds and promote one official release a day
 
 ### Fixes
 - fix(tmux-send): recognize the Codex status row as a provider busy marker

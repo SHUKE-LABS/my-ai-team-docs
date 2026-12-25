@@ -36,13 +36,24 @@ Breaking changes bump like any other feature; they do not force a major version.
 Read the [Changelog](../../CHANGELOG.md) to know what a version actually
 contains.
 
+## Official releases and test builds
+
+Every accepted change is published as a **test build** with its own version
+number. Once a day the newest test build becomes the **official release**, the
+version `mat upgrade` installs; an urgent fix can be made official sooner. The
+official release is the same file as the test build, not a rebuild.
+
+To try a test build before it becomes official, install it by name with
+`mat upgrade --to <version>`. Plain `mat upgrade` brings you back to the official
+release.
+
 ## Upgrade and rollback
 
 ```bash
-mat upgrade                 # fetch and install the latest release
+mat upgrade                 # fetch and install the official release
 mat upgrade --check         # report only; change nothing
 mat upgrade --list          # list the versions still available to you
-mat upgrade --to v3.49.0    # install that specific version instead of the latest
+mat upgrade --to v3.49.0    # install that specific version instead
 mat --version               # the version currently installed
 ```
 
@@ -54,13 +65,14 @@ mid-cycle.
 
 To roll back, run `mat upgrade --to <version>` with a version from
 `mat upgrade --list`. It installs that exact release through the same verified,
-in-place path a normal upgrade uses. Going back is always something you ask for:
-`mat upgrade` on its own follows the latest release and never rolls you back on
-its own. If `mat --version` is the offered tag plus a commit suffix, replacing
+in-place path a normal upgrade uses. `mat upgrade` on its own always goes to the
+official release, so on a newer test build it takes you back to it. If
+`mat --version` is the offered tag plus a commit suffix, replacing
 it with the tag would be a rollback. `--force` installs the release tarball
 anyway; `--to <tag>` installs that exact tag.
 
-`mat upgrade --list` reports what the release store still holds, newest first.
+`mat upgrade --list` reports what the release store still holds, newest first,
+test builds included.
 Older releases are pruned on a rolling basis, so the list is how far back you can
 go — a version that is no longer held is refused and nothing is installed. If you
 need to go back further than the list reaches, unpack the earlier release tarball

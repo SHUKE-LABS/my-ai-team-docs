@@ -3297,10 +3297,10 @@ This keeps the server alive without a resident session; run
 ```bash
 mat upgrade [--list|--to <version>|--check|--force|--when-idle|--when-idle-unbounded|--override-locked|--no-service-restart|--verbose]
 mat upgrade --check       # report installed vs. offered version; change nothing
-mat upgrade               # fetch and install the latest release for your license
+mat upgrade               # fetch and install the official release for your license
 mat upgrade --force       # reinstall even when already current
 mat upgrade --list        # list the versions still available to your license
-mat upgrade --to <ver>    # install that exact version instead of the latest
+mat upgrade --to <ver>    # install that exact version instead
 mat upgrade --verbose     # show the full installation trace
 ```
 
@@ -3370,8 +3370,10 @@ service so the daemon runs the code you just deployed.
 
 To roll back, pick a version from `mat upgrade --list` and install it with
 `mat upgrade --to <version>`; it uses the same verified in-place path, and how
-far back the list reaches is bounded by the release store's retention. Plain
-`mat upgrade` always follows the latest release and never rolls back on its own.
+far back the list reaches is bounded by the release store's retention. The list
+includes [test builds](versioning.md#official-releases-and-test-builds) newer than
+the official release. Plain `mat upgrade` always goes to the official release, so
+it moves you off a version you picked by name.
 If the installed version is the offered tag, or that tag plus a commit
 suffix (`v3.63.0-1-gabc1234`), it already covers the release; `--force` replaces it
 with the tarball.
