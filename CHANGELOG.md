@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.54.0 … v5.53.0 (2026-12-26)
+## v5.54.1 … v5.53.0 (2026-12-26)
 
 ### Features
 - feat(agents): give a second repository's PR its own issue
@@ -10,6 +10,7 @@ _Generated from release tags._
 
 ### Performance
 - perf(runtime): keep the relay runtime out of waiting supervisors, watchdogs and bg-run monitors
+- perf(baton): plant the sandbox suite's definitions instead of rendering them
 
 ## v5.52.6 … v5.51.4 (2026-12-25)
 
