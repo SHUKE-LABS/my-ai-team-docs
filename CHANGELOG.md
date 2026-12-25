@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.52.5 … v5.51.4 (2026-12-25)
+## v5.52.6 … v5.51.4 (2026-12-25)
 
 ### Features
 - feat(release): publish merges as test builds and promote one official release a day
@@ -16,6 +16,7 @@ _Generated from release tags._
 - fix(merge-release): refuse a non-closing PR whose commit message closes the issue
 - fix(status): report an unanswered probe as degraded, not stranded
 - fix(pr-create): refuse the slot's placeholder branch and restore a deleted one
+- fix(next-work): return a reaped delivery claim to ready
 
 ### Performance
 - perf(session-keepalive): one directory pass per sweep instead of one per live session
