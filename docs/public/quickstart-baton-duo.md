@@ -249,6 +249,12 @@ or a native probe stops answering, status still returns a schema-valid row with
 `probe_status: degraded`, a `probe_error`, and `null` for values it could not
 establish.
 
+`stranded` and `degraded` are different answers. `stranded` means the session was
+read as unable to continue on its own: it is idle and nothing will wake it.
+`degraded` means a health check failed or gave no answer, so the session may
+still be working. Read `probe_error` and check again before you stop or restart
+a `degraded` session.
+
 For a crashed Team, text status includes how long the crash has lasted. The
 JSON form adds `crash_duration_seconds`, measured from the first confirmed
 crash in the current recovery episode; it is `null` when the session is not
