@@ -2,11 +2,12 @@
 
 _Generated from release tags._
 
-## v5.54.6 … v5.53.0 (2026-12-26)
+## v5.55.0 … v5.53.0 (2026-12-26)
 
 ### Features
 - feat(agents): give a second repository's PR its own issue
 - feat(issue): mat issue blocked --until releases the slot for a dated wait
+- feat(report): mat report — redacted, confirmed problem reports without a GitHub token
 
 ### Fixes
 - fix(ci): recalibrate the locale-lint budget and move the stall suite to the serial lane

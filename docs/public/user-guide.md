@@ -3296,6 +3296,61 @@ tmux -L mat set-option -g exit-empty off
 This keeps the server alive without a resident session; run
 `tmux -L mat kill-server` to reset it.
 
+### Report a problem
+
+`mat report` files a problem report about mat itself — no GitHub token, no
+issue number to look up:
+
+```bash
+mat report --title "mat doctor flags jq as missing" --body-file notes.md
+```
+
+The title and the body are redacted before anything leaves the machine:
+
+| What | Becomes |
+| --- | --- |
+| Your home directory as a path prefix | `~` |
+| Any other absolute path | `<path>` |
+| The host name and the fully qualified domain name | `<host>` |
+| Your user name | `<user>` |
+| Repository URLs, and the repository names of the checkout's remotes | `<repo>` |
+
+A URL is replaced whole, so the user name and the token of a
+credential-bearing remote (`https://user:token@host/owner/name.git`) never
+reach the report — neither of them, nor the `.git` suffix. The redaction is
+deliberately over-eager: a word that merely contains a path or a repository
+name can be replaced too.
+
+A path can hold spaces, and a path in quotes is bounded by its closing
+quote. A path that is not in quotes has no end that the text can show, so the
+rest of the line is redacted with it: write the path on its own line, or in
+quotes, if the rest of the line matters to you.
+
+One limitation: when neither the system nor Python can resolve a fully
+qualified domain name for the host, there is no fully qualified name to
+replace. The short host name is still redacted.
+
+The body comes from `--body-file <path>`, from `--body-file -` (standard
+input), from standard input when it is not a terminal, or from `$EDITOR`
+otherwise. An empty body is refused — there would be nothing to report.
+
+mat prints the exact redacted title and body, then asks:
+
+```text
+Send this report? [y/N]
+```
+
+Only `y` or `yes` files the report. There is no flag that skips the
+confirmation, and when no terminal is attached nothing is sent at all. To see
+the redacted report without sending it, run `mat report --dry-run`.
+
+The report ends with the installed version and the operating system, so the
+person reading it knows which release the problem came from. A licensed
+install files the report through the licensed service; an unlicensed install
+files it with `gh`, which needs access to the intake repository. Either way
+the report is filed as one issue in a private SHUKE LABS repository — it is
+not published anywhere else.
+
 ## Upgrading
 
 ```bash
