@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.54.5 … v5.53.0 (2026-12-26)
+## v5.54.6 … v5.53.0 (2026-12-26)
 
 ### Features
 - feat(agents): give a second repository's PR its own issue
@@ -12,6 +12,7 @@ _Generated from release tags._
 - fix(ci): recalibrate the locale-lint budget and move the stall suite to the serial lane
 - fix(merge-release): name the scratch file a wrong review artifact path meant
 - fix(ci): recalibrate 74 stale CI Required lane weights
+- fix(explore-auto-refine): hand the worker the checkout's repository
 
 ### Performance
 - perf(runtime): keep the relay runtime out of waiting supervisors, watchdogs and bg-run monitors
