@@ -1739,6 +1739,13 @@ told the message did not land, and which file it was saved to. A background
 task that was waiting for its own result is the one exception — it keeps
 trying to deliver its wake for as long as the pane is there.
 
+In a Claude or Copilot pane, the sender also checks the prompt after it
+presses Enter. If the handoff is still sitting there unsent on an idle pane,
+it presses Enter once more. If the handoff is still there after that, the
+send fails, naming the pane and the handoff, so it is not reported as sent
+while it waits unseen. The check adds a fraction of a second to a normal
+delivery.
+
 ### Claude session directories
 
 Claude keeps Bash's working directory only inside the session's configured

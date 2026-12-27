@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.55.5 (2026-12-28)
+## v5.55.6 … v5.55.5 (2026-12-28)
 
 ### Fixes
 - fix(idle-recovery): wait out a provider quota on a tmux Claude pane
+- fix(relay): resubmit or fail a relay left in an idle Claude composer
 
 ## v5.55.4 … v5.55.1 (2026-12-27)
 
