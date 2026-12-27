@@ -1727,6 +1727,18 @@ must exist in the Baton session's own state and mailbox; an unknown session or
 role is refused before anything is enqueued. The complete Baton address is
 also used to prevent duplicate handoffs between sessions.
 
+A handoff that reaches a pane whose prompt still holds a half-typed message is
+never typed into it: the relay would be appended to the operator's own message
+and sent with it. The sender waits for the operator to finish and send their
+message, then delivers the handoff. The wait is bounded by
+`TMAT_SEND_DRAFT_WAIT_SECONDS` (60 seconds by default). If the operator is
+still typing when the wait ends, nothing is typed at all: the handoff file
+stays on disk and the sender reports the failure, so you can send the handoff
+again. A Telegram message that meets a held pane is answered in place: you are
+told the message did not land, and which file it was saved to. A background
+task that was waiting for its own result is the one exception — it keeps
+trying to deliver its wake for as long as the pane is there.
+
 ### Claude session directories
 
 Claude keeps Bash's working directory only inside the session's configured
