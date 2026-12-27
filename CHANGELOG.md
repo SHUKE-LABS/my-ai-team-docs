@@ -2,12 +2,13 @@
 
 _Generated from release tags._
 
-## v5.55.3 … v5.55.1 (2026-12-27)
+## v5.55.4 … v5.55.1 (2026-12-27)
 
 ### Fixes
 - fix(live-merge-release): refuse a head whose checks have not passed
 - fix(tg-relay): tell the operator when a message reaches nobody
 - fix(merge-release): judge every row of an awaited check name
+- fix(relay): hold a pane the operator is typing in
 
 ## v5.55.0 … v5.53.0 (2026-12-26)
 
