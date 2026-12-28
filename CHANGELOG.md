@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.55.14 … v5.55.5 (2026-12-28)
+## v5.55.15 … v5.55.5 (2026-12-28)
 
 ### Fixes
 - fix(idle-recovery): wait out a provider quota on a tmux Claude pane
@@ -11,6 +11,7 @@ _Generated from release tags._
 - fix(relay): read Claude's try-again hint as an empty composer
 - fix(cli): resolve tmux pane ids in mat pane-busy
 - fix(baton-service): keep the unit alive when the OOM killer takes a child
+- fix(baton-service): keep the supervisor identity across a clock step
 
 ### Other Changes
 - test(soak): deflake the three wall-clock-bound soak cases
