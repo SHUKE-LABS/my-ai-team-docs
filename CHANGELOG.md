@@ -2,12 +2,13 @@
 
 _Generated from release tags._
 
-## v5.55.9 … v5.55.5 (2026-12-28)
+## v5.55.10 … v5.55.5 (2026-12-28)
 
 ### Fixes
 - fix(idle-recovery): wait out a provider quota on a tmux Claude pane
 - fix(relay): resubmit or fail a relay left in an idle Claude composer
 - fix(bg-run): keep a held wake alive across a tmux query timeout
+- fix(relay): read Claude's try-again hint as an empty composer
 
 ### Other Changes
 - test(soak): deflake the three wall-clock-bound soak cases
