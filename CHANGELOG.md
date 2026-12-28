@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.55.11 … v5.55.5 (2026-12-28)
+## v5.55.12 … v5.55.5 (2026-12-28)
 
 ### Fixes
 - fix(idle-recovery): wait out a provider quota on a tmux Claude pane
@@ -14,6 +14,7 @@ _Generated from release tags._
 - test(soak): deflake the three wall-clock-bound soak cases
 - test(explore): give the auto-refine waits one uniform budget
 - test(headless-agent-cli): run the positive-bound case on a virtual clock
+- test(relay): expect the submit-confirm wait in the backends-registry trace
 
 ## v5.55.4 … v5.55.1 (2026-12-27)
 
