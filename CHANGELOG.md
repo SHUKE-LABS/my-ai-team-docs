@@ -2,10 +2,13 @@
 
 _Generated from release tags._
 
-## v5.55.18 (2026-12-29)
+## v5.55.19 … v5.55.18 (2026-12-29)
 
 ### Fixes
 - fix(duo): arm the recovery watchdog before the first agent prompt
+
+### Other Changes
+- ci(path-router): route an internal path edits to tg-relay-regression.sh
 
 ## v5.55.17 … v5.55.5 (2026-12-28)
 
