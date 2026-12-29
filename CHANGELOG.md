@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.55.24 … v5.55.18 (2026-12-29)
+## v5.55.25 … v5.55.18 (2026-12-29)
 
 ### Fixes
 - fix(duo): arm the recovery watchdog before the first agent prompt
@@ -10,6 +10,7 @@ _Generated from release tags._
 - fix(tg-relay): tell the operator when a delivered turn ends in a provider wait
 - fix(idle-recovery): the silent-retry page waits for the target's background wait
 - fix(idle): read a parked pane as idle when a child exits or the updater line shows
+- fix(bg-run): fence a bg-run wake by its admission time
 
 ### Docs
 - docs(faq): link the current store for price and refunds
