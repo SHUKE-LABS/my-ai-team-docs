@@ -1,13 +1,22 @@
 diff --git a/index.js b/index.js
-index f01e9a1..2db9e12 100644
+index 56c2602..38a61fe 100644
 --- a/index.js
 +++ b/index.js
-@@ -397,2 +397,2 @@ module.exports = class CachePolicy {
+@@ -395,8 +395,8 @@ module.exports = class CachePolicy {
+     evaluateRequest(req) {
+         this._assertRequestHasHeaders(req);
+ 
 -        // In all circumstances, a cache MUST NOT ignore the must-revalidate directive
 -        if (this._rescc['must-revalidate']) {
 +        // Request directives cannot override restrictions on reusing the response.
 +        if (this._rescc['must-revalidate'] || this._requiresRevalidation()) {
-@@ -589,0 +590,17 @@ module.exports = class CachePolicy {
+             return this._evaluateRequestMissResult(req);
+         }
+ 
+@@ -610,6 +610,23 @@ module.exports = class CachePolicy {
+         return toNumberOrZero(this._resHeaders.age);
+     }
+ 
 +    /**
 +     * Distinguishes reuse restrictions from ordinary expiration.
 +     * @returns {boolean} Whether this response must not be reused without validation.
@@ -25,7 +34,13 @@ index f01e9a1..2db9e12 100644
 +        );
 +    }
 +
-@@ -600,12 +617 @@ module.exports = class CachePolicy {
+     /**
+      * Possibly outdated value of applicable max-age (or heuristic equivalent) in seconds.
+      * This counts since response's `Date`.
+@@ -620,18 +637,7 @@ module.exports = class CachePolicy {
+      * @returns {number} The max-age value in seconds.
+      */
+     maxAge() {
 -        if (!this.storable() || this._rescc['no-cache']) {
 -            return 0;
 -        }
@@ -39,7 +54,16 @@ index f01e9a1..2db9e12 100644
 -                !this._rescc.immutable)
 -        ) {
 +        if (this._requiresRevalidation()) {
-@@ -620,3 +625,0 @@ module.exports = class CachePolicy {
+             return 0;
+         }
+ 
+@@ -640,9 +646,6 @@ module.exports = class CachePolicy {
+         }
+ 
+         if (this._isShared) {
 -            if (this._rescc['proxy-revalidate']) {
 -                return 0;
 -            }
+             // if a response includes the s-maxage directive, a shared cache recipient MUST ignore the Expires field.
+             if (this._rescc['s-maxage']) {
+                 return toNumberOrZero(this._rescc['s-maxage']);
