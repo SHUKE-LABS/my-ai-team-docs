@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.55.26 … v5.55.18 (2026-12-29)
+## v5.55.27 … v5.55.18 (2026-12-29)
 
 ### Fixes
 - fix(duo): arm the recovery watchdog before the first agent prompt
@@ -11,6 +11,7 @@ _Generated from release tags._
 - fix(idle-recovery): the silent-retry page waits for the target's background wait
 - fix(idle): read a parked pane as idle when a child exits or the updater line shows
 - fix(bg-run): fence a bg-run wake by its admission time
+- fix(relay-poll): wake a stalled own claim on an empty queue
 
 ### Docs
 - docs(faq): link the current store for price and refunds
