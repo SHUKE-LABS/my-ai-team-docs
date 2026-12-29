@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.55.25 … v5.55.18 (2026-12-29)
+## v5.55.26 … v5.55.18 (2026-12-29)
 
 ### Fixes
 - fix(duo): arm the recovery watchdog before the first agent prompt
@@ -14,6 +14,7 @@ _Generated from release tags._
 
 ### Docs
 - docs(faq): link the current store for price and refunds
+- docs(baton): scope the admission-stamp origin rule to the duo worker
 
 ### Other Changes
 - ci(path-router): route an internal path edits to tg-relay-regression.sh
