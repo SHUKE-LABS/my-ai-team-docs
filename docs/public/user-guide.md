@@ -2500,6 +2500,20 @@ background task's message, or one that has scrolled out of the index — it says
 so and asks you to re-send with an explicit `#<session>` or `#<pane-number>`
 prefix rather than guessing.
 
+A message typed into a Claude or agy pane whose provider refuses the turn — an
+exhausted quota, a rate limit, or an overload — would otherwise get no answer.
+The relay watches that turn for up to five minutes and, if it ends on such an
+error, replies once:
+
+```
+delivered to 'myproj_duo_ccw_cch', but its provider refused the turn (claude-rate-limit); its quota resets at 2026-12-29T02:00:00+0000 — nothing will answer before it recovers. Address another session with #<session>. Available: ...
+```
+
+The reset time appears only for a quota or rate limit whose reset `mat quota`
+can read. Your message is not re-sent anywhere else: send it again with
+`#<session>` to reach another session. A turn that answers, keeps working, or
+is followed by a newer message to the same pane gets no such reply.
+
 #### Replying to a session with no pane
 
 A session started with `mat.driver = local` has no tmux pane. A replyable local
