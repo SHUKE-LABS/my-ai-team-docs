@@ -2,7 +2,10 @@
 
 _Generated from release tags._
 
-## v5.55.33 … v5.55.31 (2026-12-30)
+## v5.56.0 … v5.55.31 (2026-12-30)
+
+### Features
+- feat(backends): support Tencent CodeBuddy Code as a backend
 
 ### Fixes
 - fix(ci-windows): carrier choices name the two live pool hosts
