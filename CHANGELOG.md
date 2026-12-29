@@ -2,13 +2,14 @@
 
 _Generated from release tags._
 
-## v5.56.1 … v5.55.31 (2026-12-30)
+## v5.56.2 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
 
 ### Fixes
 - fix(ci-windows): carrier choices name the two live pool hosts
+- fix(quota): read a gateway-routed third-party Claude backend's reset
 
 ### Other Changes
 - test(duo): clean both sandboxes in unreadable-envelope case
