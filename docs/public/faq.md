@@ -62,7 +62,7 @@ The license unlocks upgrades (see below). Beyond that, running cost is **your ow
 backend token spend** — the API/subscription usage of whichever backend account
 you configure. `my-ai-team` adds no metered runtime fee of its own.
 
-See the [SHUKE LABS store](https://shukelabs.lemonsqueezy.com) for price, seat,
+See the [My AI Team site](https://mat.shukelabs.com/#plans) for price, seat,
 and refund details.
 
 ## How does licensing work?
