@@ -1024,6 +1024,8 @@ gateway's own quota endpoint doesn't need that scope.
 
 `mat quota` (from your shell) and the agent statusline both read usage from the
 gateway when it is active, printing per-window utilization and reset countdowns.
+This includes a backend that has a `base_url_var` and a `gateway_selector`. A
+backend with only a `base_url_var` is shown as `skipped`.
 A gateway behind HTTP Basic auth is supported for Claude backends: declare the
 credential in `user:pass` form as `MAT_ANTHROPIC_GATEWAY_BASIC_AUTH` next to the
 gateway URL, and mat carries it through both the launch and the quota fetch
