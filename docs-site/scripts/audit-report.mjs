@@ -4,7 +4,13 @@
 // The scheduled `Dependency audit` workflow (.github/workflows/docs-audit.yml)
 // runs the audit outside the publication lane, so a high-severity advisory can
 // no longer freeze publication. It reports the finding here instead: one
-// tracking issue that names every advisory, updated by later failing runs.
+// tracking issue that names every advisory. A later failing run comments on
+// that issue only when the set of advisories changes, and a green audit closes
+// the issue automatically.
+//
+// The body carries a machine-readable marker (an HTML comment) with the
+// advisory ids it names, so the tracker can compare a report with the last
+// report without reading prose.
 //
 // The report is a separate script so the reporting path is unit-testable and
 // so the workflow does not carry parsing logic in YAML.
@@ -19,6 +25,14 @@ import { fileURLToPath } from 'node:url';
 export const REPORTED_SEVERITIES = ['high', 'critical'];
 
 const WORKFLOW_PATH = '.github/workflows/docs-audit.yml';
+
+// The machine-readable marker of a report: the advisory ids it names, in an
+// HTML comment so the rendered issue stays readable. The tracker compares a
+// report with the last report through this marker.
+export function reportMarker(ids) {
+  const named = ids.length > 0 ? ` ${ids.join(',')}` : '';
+  return `<!-- audit-report:${named} -->`;
+}
 
 function normalizeAdvisory(entry) {
   const findings = Array.isArray(entry.findings) ? entry.findings : [];
@@ -101,7 +115,9 @@ export function buildIssueBody(raw) {
   const footer = [
     '---',
     '',
-    `_Opened by the \`Dependency audit\` workflow (\`${WORKFLOW_PATH}\`). Later failing runs comment on this issue instead of opening a second one; close it once the advisories are lifted._`,
+    `_Opened by the \`Dependency audit\` workflow (\`${WORKFLOW_PATH}\`). A later failing run comments on this issue only when the set of advisories changes; a green audit closes it automatically._`,
+    '',
+    reportMarker(advisories.map((advisory) => advisory.id)),
   ];
 
   if (!parsed) {
