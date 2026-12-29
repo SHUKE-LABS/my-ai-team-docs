@@ -87,3 +87,22 @@ test('the parsed report keeps only high-severity advisories', () => {
   );
   assert.deepEqual(parsed.metadata.vulnerabilities.high, 2);
 });
+
+test('the body states when a later run comments and when the tracker closes', () => {
+  const body = buildIssueBody(auditJson);
+
+  assert.match(body, /comments on this issue only when the set of advisories changes/);
+  assert.match(body, /closes it automatically/);
+});
+
+test('the body names its advisories in a machine-readable marker', () => {
+  const body = buildIssueBody(auditJson);
+
+  assert.match(body, /<!-- audit-report: GHSA-qrxm-fqhp-jwvm,GHSA-mrhx-c7xc-m3w5 -->/);
+});
+
+test('a report without advisories carries an empty marker', () => {
+  const body = buildIssueBody(JSON.stringify({ advisories: {}, metadata: {} }));
+
+  assert.match(body, /<!-- audit-report: -->/);
+});

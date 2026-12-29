@@ -41,7 +41,7 @@ test('a changed dependency input runs the audit', () => {
 });
 
 test('a changed patch file runs the audit', () => {
-  const patchPath = 'docs-site/patches/http-cache-semantics@4.2.0.patch';
+  const patchPath = 'docs-site/patches/http-cache-semantics@4.3.0.patch';
   assert.equal(isDependencyPath(patchPath), true);
   assert.equal(shouldAudit([patchPath]), true);
 });

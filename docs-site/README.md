@@ -171,9 +171,15 @@ checks: it audits the default branch daily and on demand
 (`workflow_dispatch`), installs the same frozen dependency tree and runs
 `pnpm audit --audit-level=high --json`. When the audit fails it opens one
 tracking issue, `Dependency audit: high-severity advisories`, that names every
-advisory it found; a later failing run comments on that issue instead of
-opening a second one, and a clean run opens nothing. A failed installation
-fails the workflow without opening an issue.
+advisory it found, and it opens that issue with the `ready` label so a delivery
+session can claim it. A later failing run comments on that issue only when the
+set of advisories changed; the set it compares against is the one of the last
+report — the newest comment of the audit bot — and not the body of the issue,
+so a tracker a session has claimed keeps its body and its labels. A green
+audit closes the tracker. An audit that fails without naming a high-severity
+advisory — a registry or network error — changes no issue and fails the run
+instead, so the outage shows up as a red run rather than as an empty tracker.
+A failed installation fails the workflow without opening an issue.
 
 The deploy job runs only after verification succeeds and only for a push to the
 trusted default branch `main` — a `workflow_dispatch` run therefore verifies
