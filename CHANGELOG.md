@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.55.31 (2026-12-30)
+
+### Fixes
+- fix(ci-windows): carrier choices name the two live pool hosts
+
 ## v5.55.30 … v5.55.18 (2026-12-29)
 
 ### Fixes
