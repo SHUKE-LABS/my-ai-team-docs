@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.56.5 … v5.55.31 (2026-12-30)
+## v5.56.6 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
@@ -18,6 +18,7 @@ _Generated from release tags._
 - test(duo): give the boundary handoff cases a host-speed-independent deadline
 - test(duo-baton-worker): pin the worker's baton binary and the closed-cycle stamp
 - test(windows): split mat-windows-service-regression.sh into four calibrated core parts
+- test(windows): split mat-issue-claim_test.sh into five calibrated core parts
 
 ## v5.55.30 … v5.55.18 (2026-12-29)
 
