@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.56.2 … v5.55.31 (2026-12-30)
+## v5.56.3 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
@@ -15,6 +15,7 @@ _Generated from release tags._
 - test(duo): clean both sandboxes in unreadable-envelope case
 - ci(windows): renew the core timeout rows from the December wave evidence
 - test(duo): give the boundary handoff cases a host-speed-independent deadline
+- test(duo-baton-worker): pin the worker's baton binary and the closed-cycle stamp
 
 ## v5.55.30 … v5.55.18 (2026-12-29)
 
