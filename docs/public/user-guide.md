@@ -99,7 +99,7 @@ entry for one setup-capable backend family and makes it your default — the
 first-run path used by the [agent-assisted quickstart](quickstart-agent-assisted.md).
 
 The setup-capable kinds are `claude`, `codex`, `copilot`, `pi`, `opencode`,
-`freebuff`, `grok`, `commandcode`, and `agy`. The registered `leg` family is a
+`freebuff`, `grok`, `commandcode`, `agy`, and `codebuddy`. The registered `leg` family is a
 manual-registration backend; add its entry to `backends.json` by hand instead
 of passing it to `mat setup`.
 
@@ -113,10 +113,11 @@ It is non-interactive and safe to rerun:
   that will hold your token or key (`CLAUDE_CODE_OAUTH_TOKEN`,
   `OPENCODE_API_KEY`) and never read, print, or store a secret value.
   Native-login families (`codex`, `copilot`, `pi`, `freebuff`, `grok`,
-  `commandcode`, `agy`) get the native-login shape; authenticate later with
+  `commandcode`, `agy`, `codebuddy`) get the native-login shape; authenticate later with
   the CLI's own login flow (`codex`, `gh auth login` for Copilot, `pi` with
   `/login`, `freebuff login`, the Grok Build TUI, `cmd login`, running `agy`
-  once to sign in and finish its onboarding).
+  once to sign in and finish its onboarding, running `codebuddy` once to sign
+  in).
 - `--make-default` sets `git config --global mat.defaultBackend <kind>` after
   the registry write succeeds.
 - A registry you keep under version control as a symlink stays a symlink: the
@@ -177,7 +178,7 @@ backend object:
 | `config_dir` | Required. Home/config directory stem under `$HOME/.<config_dir>`. Kept independent from `nickname` on purpose. |
 | `auth_var` | Optional. Name of the environment variable holding the auth token or API key. Omit it (or set `null`) when the backend uses its own login flow. A `leg` backend needs one unless it has a `gateway_selector`; a `claude` backend needs a token unless it is a selector-only gateway backend (see [Light Anthropic gateway](#light-anthropic-gateway)). |
 | `prompt_file` | Required. Prompt filename written into that backend's home (`CLAUDE.md` for Claude, `AGENTS.md` for Codex, and so on). |
-| `kind` | Required. Backend family: `claude`, `codex`, `copilot`, `pi`, `opencode`, `freebuff`, `grok`, `commandcode`, `agy`, or `leg`. The family decides which modes a backend can run — see [the notes below](#opencode-workers) and each family's subsection. |
+| `kind` | Required. Backend family: `claude`, `codex`, `copilot`, `pi`, `opencode`, `freebuff`, `grok`, `commandcode`, `agy`, `codebuddy`, or `leg`. The family decides which modes a backend can run — see [the notes below](#opencode-workers) and each family's subsection. |
 | `base_url_var` | Optional. Name of the environment variable whose value becomes the backend's API endpoint. Omit it for the default endpoint or a native login flow. |
 | `base_url` | Optional literal endpoint for an explicit Codex or pi provider, or a Grok BYOK backend. Use `base_url` or `base_url_var`, not both. |
 | `gateway_selector` | Optional. The gateway pool the backend's requests go to (see [Light Anthropic gateway](#light-anthropic-gateway)). Characters `A-Z`, `a-z`, `0-9`, `_`, `-`. A `leg` backend can list several pools, separated by commas without spaces, as a failover order (see [Gateway pools](#gateway-pools)); any other kind takes one pool. |
@@ -673,6 +674,54 @@ one nudge after the reset time agy reports, and notifies you once if no reset
 time is known after six hours. mat never switches the model or touches your
 credentials. The local pane driver is not adapted to agy; use the tmux driver for
 interactive agy panes.
+
+### codebuddy workers
+
+codebuddy workers run Tencent CodeBuddy Code, also sold as WorkBuddy: the duo,
+team, and caucus baton relays run it headless, and a tmux pane runs its
+interactive TUI. Install the CLI with
+`npm install -g @tencent-ai/codebuddy-code`, then register it:
+
+```bash
+mat setup --backend codebuddy
+```
+
+The entry looks like this; add `tier` or `default_model` if you need them:
+
+```json
+{
+  "nickname": "codebuddy",
+  "config_dir": "codebuddy",
+  "prompt_file": "CODEBUDDY.md",
+  "kind": "codebuddy"
+}
+```
+
+Sign in one of two ways:
+
+- **With the CLI.** Run `codebuddy` once in your own shell and sign in. Every
+  role uses that sign-in; mat never copies it.
+- **With an API key.** Put the key in an environment variable or in your host
+  secret file, and name that variable in `auth_var`. mat passes it to the CLI
+  as `CODEBUDDY_API_KEY`. Without `auth_var`, the CLI reads `CODEBUDDY_API_KEY`
+  or `CODEBUDDY_AUTH_TOKEN` from the environment itself.
+
+If your account is on the mainland China service, also set
+`CODEBUDDY_INTERNET_ENVIRONMENT=internal` in the same place (`iOA` for the
+Tencent intranet). Leave it unset for the international service.
+
+`mat doctor` reports a missing `codebuddy` binary and a missing sign-in or key.
+
+Each role has its own CodeBuddy settings, skills, and conversations, separate
+from your `~/.codebuddy`. mat trusts the folder a pane opens, so no trust
+prompt appears. CodeBuddy normally also stops at commands it calls high-risk,
+such as `rm -rf <folder>`, even when permissions are skipped. In a mat role,
+mat's own command rules decide instead: a command they refuse is blocked, and
+one they accept runs without a prompt. Keep worktree isolation on (the default).
+
+mat turns off CodeBuddy's suggested next prompt in role panes, because pressing
+Enter on an empty input line would send it. The local pane driver is not adapted
+to codebuddy; use the tmux driver for interactive panes.
 
 ### leg workers
 
