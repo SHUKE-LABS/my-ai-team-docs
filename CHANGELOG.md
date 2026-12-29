@@ -2,12 +2,13 @@
 
 _Generated from release tags._
 
-## v5.55.21 … v5.55.18 (2026-12-29)
+## v5.55.22 … v5.55.18 (2026-12-29)
 
 ### Fixes
 - fix(duo): arm the recovery watchdog before the first agent prompt
 - fix(merge-release): gate an up-to-date head on its own checks
 - fix(tg-relay): tell the operator when a delivered turn ends in a provider wait
+- fix(idle-recovery): the silent-retry page waits for the target's background wait
 
 ### Other Changes
 - ci(path-router): route an internal path edits to tg-relay-regression.sh
