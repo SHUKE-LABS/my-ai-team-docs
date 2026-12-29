@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.55.28 … v5.55.18 (2026-12-29)
+## v5.55.29 … v5.55.18 (2026-12-29)
 
 ### Fixes
 - fix(duo): arm the recovery watchdog before the first agent prompt
@@ -13,6 +13,7 @@ _Generated from release tags._
 - fix(bg-run): fence a bg-run wake by its admission time
 - fix(relay-poll): wake a stalled own claim on an empty queue
 - fix(ownership): stop paging the operator for a rolled-back claim race
+- fix(baton): keep a durable queue row's provenance and claim
 
 ### Docs
 - docs(faq): link the current store for price and refunds
