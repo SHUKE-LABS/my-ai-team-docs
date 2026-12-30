@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.57.0 … v5.55.31 (2026-12-30)
+## v5.57.1 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
@@ -15,6 +15,9 @@ _Generated from release tags._
 - fix(hooks): print one JSON object when two PreToolUse advisories fire
 - fix(macos): find Homebrew's keg-only setsid and name util-linux when missing
 - fix(macos): reload LaunchAgents through one shared launchd owner
+
+### Performance
+- perf(backlog): take the ownership snapshot only for a locked row
 
 ### Other Changes
 - test(duo): clean both sandboxes in unreadable-envelope case
