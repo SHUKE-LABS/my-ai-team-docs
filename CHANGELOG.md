@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.61.2 (2026-12-31)
+
+### Fixes
+- fix(adhoc): return a clean slot worktree to its placeholder before a one-shot ticket starts
+
 ## v5.61.1 … v5.55.31 (2026-12-30)
 
 ### Features
