@@ -1672,6 +1672,13 @@ from: `conflict-tier-fallback`, `escalated-from-adhoc`, `conflict-highest`,
 all). `mat issue route <number> --json` prints the same object for a single
 ticket.
 
+A `delivery` or `refining` row that carries a hold names the holder and that
+hold's state (`live`, `stale (dead-local)`, `stale (unknown-remote)`, or
+`unknown`): a delivery lock reads `<lock> — <state>`, and an Explore hold —
+a ticket labelled `explore-lock:<nick>` — reads `<nick> — <state>`. In
+`--json` output the same two values are the issue's `lock` and `lock_state`
+fields.
+
 ### `mat doctor`
 
 Use one read-only command to name every unmet prerequisite:
