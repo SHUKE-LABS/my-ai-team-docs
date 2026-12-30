@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.61.7 … v5.61.2 (2026-12-31)
+## v5.61.8 … v5.61.2 (2026-12-31)
 
 ### Fixes
 - fix(adhoc): return a clean slot worktree to its placeholder before a one-shot ticket starts
@@ -10,6 +10,7 @@ _Generated from release tags._
 - fix(duo): clear settled messages when a new ticket starts
 - fix(console): keep lifecycle recovery delays short at a long poll interval
 - fix(live-merge-release): refuse a merge while a head run has not completed
+- fix(codex): publish the PID handoff before the Codex child starts
 
 ### Other Changes
 - test(kill-tree): time only the bounded call, not the 100-call loop before it
