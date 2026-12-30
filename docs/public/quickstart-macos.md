@@ -36,11 +36,11 @@ echo "$BASH_VERSION"   # expect 5.x, not 3.2
 Then install the rest of the runtime set:
 
 ```bash
-brew install git tmux jq gh
+brew install git tmux jq gh util-linux
 ```
 
 These tools cover installation and the end-to-end path. `install.sh` hard-checks
-`tar` with gzip support, `jq`, and `cmp`, and soft-warns for missing `tmux`
+`tar` with gzip support, `jq`, and `cmp`, and soft-warns for missing `tmux` and `setsid`
 (`check_dependencies` in `install.sh`); the other tools are used by the install
 or runtime but not guarded, so they are listed here regardless —
 `mat doctor` ([step 2](#verify-the-install-with-mat-doctor)) reports on every one
@@ -55,6 +55,7 @@ after install:
 | `tmux` | the whole framework runs in tmux panes | **brew**; `install.sh` warns if missing |
 | `git` | repo operations (reported by the install preflight, not enforced) | preinstalled with Xcode Command Line Tools; brew installs a newer one |
 | `curl` | downloading the tarball and later `mat upgrade` | preinstalled |
+| `setsid` | `bg-run` detaching background tasks such as CI watches | **brew** `util-linux` — keg-only, so it stays off PATH; `bg-run` finds it in the Homebrew prefix. `install.sh` and `mat doctor` warn if missing |
 
 Before installing you can audit all of this read-only with
 `./install.sh --check-dependencies` (add `--backend <kind>` to include a
