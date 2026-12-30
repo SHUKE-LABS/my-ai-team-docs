@@ -2825,10 +2825,16 @@ so an agent never blocks waiting for a slow build, test run, or deploy:
 bg-run --cmd "make integration-tests" --milestones 15m,30m,45m --max 60m
 ```
 
-Defaults are `--milestones 15m,30m,45m` and `--max 60m`; durations are whole
-numbers with an optional `s`, `m`, or `h` suffix, and `--max` has no 24-hour cap
-(`--max 26h` is valid). After launching, do useful work or end the turn and wait for the
-wake — do not `sleep`, poll, or re-inspect status. The wake carries the
+`--max` defaults to `60m`. The `--milestones` default depends on the driver:
+
+| Driver | Without `--milestones` | With `--milestones` |
+|---|---|---|
+| tmux | No milestone wake; only the final one (finished, failed, timed out, or cancelled) | The times you name, then the final wake |
+| Baton, local | `15m,30m,45m`, then a heartbeat every 15 minutes | The times you name, then a heartbeat every 15 minutes |
+
+Durations are whole numbers with an optional `s`, `m`, or `h` suffix, and
+`--max` has no 24-hour cap (`--max 26h` is valid). After launching, do useful
+work or end the turn and wait for the wake — do not `sleep`, poll, or re-inspect status. The wake carries the
 result-file path, and the persisted result JSON (task id, status, exit code,
 elapsed time, and stdout/stderr tails) can be read when the completion wake
 arrives.
@@ -2851,11 +2857,11 @@ silently re-arming. The one exception is a wait longer than a provider or
 deadline lets `--max` cover: say so, then re-arm once with `bg-run --retry`
 (a plain resubmit of the same command is deduplicated).
 
-After the explicit milestones, `bg-run` adds an informational heartbeat every
-15 minutes until the task ends or reaches `--max` (up to a bounded number of
-heartbeats). Running milestone wakes identify themselves as heartbeats and say
-that no action is required; act only on the completion wake or a failure
-diagnostic. If an unusually long task exceeds the heartbeat bound, its normal
+On Baton and local sessions, `bg-run` adds an informational heartbeat every
+15 minutes after the listed milestones until the task ends or reaches `--max`
+(up to a bounded number of heartbeats). On tmux it adds none. Running milestone
+wakes identify themselves as heartbeats and say that no action is required; act
+only on the completion wake or a failure diagnostic. If an unusually long task exceeds the heartbeat bound, its normal
 completion and timeout behavior still apply, but fresh heartbeat evidence is
 no longer guaranteed.
 
