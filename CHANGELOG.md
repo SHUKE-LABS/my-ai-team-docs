@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.59.1 … v5.55.31 (2026-12-30)
+## v5.59.2 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
@@ -31,6 +31,7 @@ _Generated from release tags._
 - test(windows): split mat-windows-service-regression.sh into four calibrated core parts
 - test(windows): split mat-issue-claim_test.sh into five calibrated core parts
 - test(console): name the cause when a lifecycle nudge case times out
+- test(runner): classify run-level leak candidates before signalling them
 
 ## v5.55.30 … v5.55.18 (2026-12-29)
 
