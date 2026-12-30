@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.60.1 … v5.55.31 (2026-12-30)
+## v5.61.0 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
@@ -10,6 +10,7 @@ _Generated from release tags._
 - feat(console): serve a per-repository snapshot of open issues, PRs and deliveries
 - feat(console): one change stream for all repository snapshots
 - feat(console): start a new repository from its open issues
+- feat(prompts): cap repeat runs at 3, at the ticket's source
 
 ### Fixes
 - fix(ci-windows): carrier choices name the two live pool hosts
