@@ -176,6 +176,18 @@ seconds. (If the
 install ran with no gui session — e.g. over SSH — the first `adhoc`/`team`/`duo`
 launch in your desktop session materializes and bootstraps it instead.)
 
+If the installer ever reports that it could not load the agent, it prints
+`launchctl`'s own error and the exact command to run. Run that command once
+from a desktop session and the relay comes up:
+
+```bash
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.my-ai-team.tg-relay.plist
+```
+
+The installer and the launch-time self-heal both wait for a previous copy of
+the agent to finish unloading before they load the new one, so an update does
+not normally need this command at all.
+
 ### 4a. Create the bot and set credentials
 
 1. **Create the bot.** In Telegram, open a chat with
