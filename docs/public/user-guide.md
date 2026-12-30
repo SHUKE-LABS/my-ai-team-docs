@@ -2837,7 +2837,8 @@ bg-run --cmd "make integration-tests" --milestones 15m,30m,45m --max 60m
 | Driver | Without `--milestones` | With `--milestones` |
 |---|---|---|
 | tmux | No milestone wake; only the final one (finished, failed, timed out, or cancelled) | The times you name, then the final wake |
-| Baton, local | `15m,30m,45m`, then a heartbeat every 15 minutes | The times you name, then a heartbeat every 15 minutes |
+| Baton | No milestone wake; only the final one | The times you name, then the final wake |
+| local | `15m,30m,45m`, then a heartbeat every 15 minutes | The times you name, then a heartbeat every 15 minutes |
 
 Durations are whole numbers with an optional `s`, `m`, or `h` suffix, and
 `--max` has no 24-hour cap (`--max 26h` is valid). After launching, do useful
@@ -2866,7 +2867,9 @@ deadline lets `--max` cover: say so, then re-arm once with `bg-run --retry`
 
 On Baton and local sessions, `bg-run` adds an informational heartbeat every
 15 minutes after the listed milestones until the task ends or reaches `--max`
-(up to a bounded number of heartbeats). On tmux it adds none. Running milestone
+(up to a bounded number of heartbeats). On Baton these heartbeats, and the
+default `15m,30m,45m` times, only record that the task is still on schedule;
+they do not wake the agent. On tmux `bg-run` adds none. Running milestone
 wakes identify themselves as heartbeats and say that no action is required; act
 only on the completion wake or a failure diagnostic. If an unusually long task exceeds the heartbeat bound, its normal
 completion and timeout behavior still apply, but fresh heartbeat evidence is
