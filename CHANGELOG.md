@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.61.0 … v5.55.31 (2026-12-30)
+## v5.61.1 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
@@ -22,6 +22,7 @@ _Generated from release tags._
 - fix(bg-run): send no heartbeat wakes on tmux
 - fix(backlog): show the explore-lock hold on a refining issue
 - fix(adhoc): prefer the one-shot issue over a stale breaker binding
+- fix(bg-run): record unnamed Baton milestones without a model turn
 
 ### Performance
 - perf(backlog): take the ownership snapshot only for a locked row
