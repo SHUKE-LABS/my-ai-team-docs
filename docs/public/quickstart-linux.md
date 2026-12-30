@@ -53,7 +53,7 @@ This is read-only: it installs nothing, migrates nothing, touches no service,
 and works even on hosts that do not have `jq` yet. It prints one line per item
 — hard install prerequisites (`bash` ≥ 4.3, `tar` with gzip support, `jq`,
 `cmp`), runtime/first-session tools (`git`, `tmux`, `curl`, `gh`, `python3`
-with PyYAML), and finally the account steps that no package manager can
+with PyYAML, and `setsid` on macOS), and finally the account steps that no package manager can
 install: backend login/token, GitHub authentication (`gh auth login`), license
 activation, and Telegram credentials. The installer exits non-zero while any
 hard item is missing; repair those with your package manager, then rerun the
