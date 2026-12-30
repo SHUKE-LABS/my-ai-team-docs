@@ -2,11 +2,15 @@
 
 _Generated from release tags._
 
-## v5.61.3 … v5.61.2 (2026-12-31)
+## v5.61.5 … v5.61.2 (2026-12-31)
 
 ### Fixes
 - fix(adhoc): return a clean slot worktree to its placeholder before a one-shot ticket starts
 - fix(merge-release): await CI jobs that appear after the fallback snapshot
+- fix(duo): clear settled messages when a new ticket starts
+
+### Other Changes
+- test(kill-tree): time only the bounded call, not the 100-call loop before it
 
 ## v5.61.1 … v5.55.31 (2026-12-30)
 

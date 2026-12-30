@@ -203,6 +203,10 @@ acknowledged message is a no-op. Teardown removes the queue only when all
 transitions are terminal; otherwise it keeps the queue and recovery metadata
 so the work can be inspected safely.
 
+When the pair starts a new ticket, messages acknowledged more than 24 hours ago
+are deleted from the queue, together with their replies. They then no longer
+appear in the console's message list. Messages in any other state are kept.
+
 ## 4. Feed it work
 
 File and ready issues as usual:
