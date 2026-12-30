@@ -2,11 +2,12 @@
 
 _Generated from release tags._
 
-## v5.57.2 … v5.55.31 (2026-12-30)
+## v5.58.0 … v5.55.31 (2026-12-30)
 
 ### Features
 - feat(backends): support Tencent CodeBuddy Code as a backend
 - feat(live): use the 1-hour prompt cache for Claude live homes
+- feat(console): serve a per-repository snapshot of open issues, PRs and deliveries
 
 ### Fixes
 - fix(ci-windows): carrier choices name the two live pool hosts
