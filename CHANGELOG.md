@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.61.9 … v5.61.2 (2026-12-31)
+## v5.61.10 … v5.61.2 (2026-12-31)
 
 ### Fixes
 - fix(adhoc): return a clean slot worktree to its placeholder before a one-shot ticket starts
@@ -12,6 +12,7 @@ _Generated from release tags._
 - fix(live-merge-release): refuse a merge while a head run has not completed
 - fix(codex): publish the PID handoff before the Codex child starts
 - fix(ownership): judge a foreign delivery lock by its owner's lease
+- fix(baton): keep a finished abandonment from blocking the next launch
 
 ### Other Changes
 - test(kill-tree): time only the bounded call, not the 100-call loop before it
