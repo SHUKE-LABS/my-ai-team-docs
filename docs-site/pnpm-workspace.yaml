@@ -60,9 +60,26 @@ allowBuilds:
 # `ws@8.21.0` and `vite@8.2.4`, so `pnpm audit --audit-level=high` reported
 # five high-severity advisories. miniflare pins `ws: 8.21.0` exactly, so the ws
 # copy can only be lifted by an override; astro's `^8.0.13` range already
-# allows the patched vite floor. The patched ws floor `8.23.0` is published;
-# npm publishes no `vite@8.2.5`, so `8.2.6` is the lowest published release of
-# the patched vite range.
+# allows the patched vite floor. The patched ws floor `8.23.0` is published and
+# the override was later raised to `8.23.4` (see below); npm publishes no
+# `vite@8.2.5`, so `8.2.6` is the lowest published release of the patched vite
+# range.
+#
+# GHSA-w7p6-25gg-jppr (ws: DoS via uncaught TypeError when parsing WebSocket
+# frames) and GHSA-rx28-c24h-x234 (ws: memory exhaustion DoS via retained
+# backing buffers) raise the patched ws floor to `8.23.2`, and
+# GHSA-8862-65x6-997w (ws: DoS via unaborted decompression after the payload
+# limit is exceeded) and GHSA-25qv-j4h4-x525 (ws: DoS via event loop blocking
+# when parsing WebSocket frames) raise it to `8.23.4`. The override is scoped to
+# the 8.x line (`ws@>=8 <9`), like the undici overrides, so a 7.x consumer
+# keeps its own API.
+#
+# GHSA-2xrw-5p2q-h55j (js-yaml: uncontrolled resource consumption): the frozen
+# lockfile resolved vulnerable `js-yaml@4.3.2` through astro and
+# `@astrojs/internal-helpers`, and `pnpm audit --audit-level=high` reported it
+# as a high-severity advisory. astro's `^4.3.0` and starlight's `^4.1.1` ranges
+# still allow the vulnerable `4.3.0`–`4.3.2` window, so the override pins the
+# patched floor `4.3.3`.
 #
 # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr (domutils): the frozen lockfile
 # resolved vulnerable `domutils@3.2.2` through `css-select@6.0.0`, whose
@@ -80,10 +97,11 @@ overrides:
   "undici@>=8 <9": 8.12.2
   vite: 8.2.6
   zod: 4.6.6
-  ws: 8.23.0
+  "ws@>=8 <9": 8.23.4
   css-select: 7.0.0
   domutils: 4.1.0
   http-cache-semantics: 4.3.0
+  js-yaml: 4.3.3
 
 # CVE-2026-93748 / GHSA-ch52-4w7c-c8xp: the advisory was withdrawn on
 # 2026-10-28 and covers `<= 4.2.0`, so `4.3.0` is outside its range and no
