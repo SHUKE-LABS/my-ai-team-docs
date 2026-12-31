@@ -2,7 +2,7 @@
 
 _Generated from release tags._
 
-## v5.63.0 … v5.61.2 (2026-12-31)
+## v5.63.1 … v5.61.2 (2026-12-31)
 
 ### Features
 - feat(duo): use the 1-hour prompt cache for Claude duo-dev and duo-review homes
@@ -17,6 +17,7 @@ _Generated from release tags._
 - fix(codex): publish the PID handoff before the Codex child starts
 - fix(ownership): judge a foreign delivery lock by its owner's lease
 - fix(baton): keep a finished abandonment from blocking the next launch
+- fix(baton): retire a bg-run terminal whose duo session is gone
 
 ### Other Changes
 - test(kill-tree): time only the bounded call, not the 100-call loop before it
