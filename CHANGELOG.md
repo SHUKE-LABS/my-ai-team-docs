@@ -2,10 +2,11 @@
 
 _Generated from release tags._
 
-## v5.62.0 … v5.61.2 (2026-12-31)
+## v5.63.0 … v5.61.2 (2026-12-31)
 
 ### Features
 - feat(duo): use the 1-hour prompt cache for Claude duo-dev and duo-review homes
+- feat(claude): drop the Workflow/ReportFindings tools and the bundled skills from the role budget
 
 ### Fixes
 - fix(adhoc): return a clean slot worktree to its placeholder before a one-shot ticket starts
