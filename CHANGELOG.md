@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.63.3 (2027-01-01)
+
+### Other Changes
+- test(relay-poll): give the post-wake waits the launch settle budget
+
 ## v5.63.2 … v5.61.2 (2026-12-31)
 
 ### Features
