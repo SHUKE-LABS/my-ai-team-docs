@@ -2,6 +2,11 @@
 
 _Generated from release tags._
 
+## v5.63.4 (2027-01-03)
+
+### Fixes
+- fix(merge-release): judge the updated head instead of saved check names
+
 ## v5.63.3 (2027-01-01)
 
 ### Other Changes
